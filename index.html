@@ -574,6 +574,201 @@
       text-align: right;
     }
 
+    /* Budget Tabs inside Verdict */
+    .verdict-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 2px solid var(--border-strong);
+      padding-bottom: 0;
+    }
+
+    .verdict-tab {
+      min-height: 48px;
+      padding: 0.75rem 1.25rem;
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: var(--radius) var(--radius) 0 0;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .verdict-tab:hover {
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .verdict-tab[aria-selected="true"] {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .verdict-tab-count {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.12rem 0.42rem;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-radius: var(--radius);
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    .tier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding: 0.9rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .tier-summary {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .tier-summary strong {
+      font-family: var(--font-mono);
+      color: var(--ink);
+    }
+
+    .rank53-list {
+      border-top: 2px solid var(--border-strong);
+      display: grid;
+    }
+
+    .rank53-row {
+      display: grid;
+      grid-template-columns: 74px 150px minmax(0, 1fr) 170px;
+      gap: 1.15rem;
+      align-items: center;
+      padding: 1.1rem 1rem;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .rank53-row:hover {
+      background: var(--surface-alt);
+    }
+
+    .rank53-row.is-tier-1 {
+      border-left: 4px solid var(--accent);
+    }
+
+    .rank53-pos {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.35rem;
+    }
+
+    .rank53-num {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 0.25rem 0.5rem;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: var(--radius);
+      line-height: 1;
+    }
+
+    .rank53-row.is-tier-1 .rank53-num {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .rank53-row.is-tier-4 .rank53-num {
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+
+    .rank53-thumb {
+      width: 150px;
+      aspect-ratio: 16 / 10;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .rank53-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .rank53-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .rank53-title {
+      font-family: var(--font-sans);
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.3rem;
+    }
+
+    .rank53-specs {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .rank53-reason {
+      font-size: 0.89rem;
+      color: var(--ink);
+      line-height: 1.48;
+    }
+
+    .rank53-cta {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.4rem;
+    }
+
+    .rank53-price {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .rank53-save {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+
     /* Runner-up profiles */
     .profile-list {
       border-top: 1px solid var(--border-strong);
@@ -1412,6 +1607,18 @@
       .car-price-wrap {
         text-align: left;
       }
+      .rank53-row {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+      .rank53-thumb {
+        width: 100%;
+        max-width: 280px;
+      }
+      .rank53-cta {
+        text-align: left;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
@@ -1427,7 +1634,8 @@
 
       <nav aria-label="Navegação principal">
         <ul class="nav-links">
-          <li><a href="#veredito">Minha escolha</a></li>
+          <li><a href="#veredito" data-open-tab="68k">Minha escolha</a></li>
+          <li><a href="#ate-53k" data-open-tab="53k">Até R$ 53 mil</a></li>
           <li><a href="#ranking" id="navCarsLink">118 carros hoje</a></li>
           <li><a href="#radar-olx">OLX e portais</a></li>
           <li><a href="#evitar">Ciladas</a></li>
@@ -1454,11 +1662,15 @@
             Pesquisa ao vivo nos pátios de Santos, São Vicente, Guarujá, Praia Grande, Itanhaém, Peruíbe, Diadema e corredor da Imigrantes (SP Sul), filtrando mecânica confiável em todas as faixas de preço.
           </p>
           <div class="hero-actions">
-            <a href="#veredito" class="btn btn-primary">
+            <a href="#veredito" class="btn btn-primary" data-open-tab="68k">
               <i class="ph-bold ph-trophy" aria-hidden="true"></i>
               Ver minha escolha
             </a>
-            <a href="#ranking" class="btn btn-outline">
+            <a href="#ate-53k" class="btn btn-outline" data-open-tab="53k">
+              <i class="ph-bold ph-list-numbers" aria-hidden="true"></i>
+              Ranking até R$ 53 mil
+            </a>
+            <a href="#ranking" class="btn btn-ghost">
               <i class="ph-bold ph-sliders-horizontal" aria-hidden="true"></i>
               <span id="heroFilterBtnLabel">Filtrar os 118 carros</span>
             </a>
@@ -1524,13 +1736,42 @@
     <!-- VEREDITO -->
     <section id="veredito" class="section reveal">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" id="ate-53k">
           <h2 class="section-title">Qual eu compraria hoje em Santos e arredores</h2>
           <p class="section-desc">
-            Abrindo a busca para a Baixada Santista e o corredor da Imigrantes (40 a 55 minutos de Santos), aparecem opções de nível superior e carros de São Paulo com menos exposição à maresia.
+            Alterne entre o veredito geral até R$ 68.000 e a aba dedicada com todos os 31 carros reais até R$ 53.000 ranqueados rigorosamente do melhor para o pior.
           </p>
         </div>
 
+        <div class="verdict-tabs" role="tablist" aria-label="Escolhas por faixa de orçamento">
+          <button
+            type="button"
+            class="verdict-tab"
+            id="tabBtn68k"
+            role="tab"
+            aria-selected="true"
+            aria-controls="tabPanel68k"
+            data-tab="68k"
+          >
+            <i class="ph-bold ph-trophy" aria-hidden="true"></i>
+            Escolha geral até R$ 68.000
+          </button>
+          <button
+            type="button"
+            class="verdict-tab"
+            id="tabBtn53k"
+            role="tab"
+            aria-selected="false"
+            aria-controls="tabPanel53k"
+            data-tab="53k"
+          >
+            <i class="ph-bold ph-list-numbers" aria-hidden="true"></i>
+            Quais eu escolheria até R$ 53.000 (do melhor pro pior)
+            <span class="verdict-tab-count" id="tab53kCount">31</span>
+          </button>
+        </div>
+
+        <div id="tabPanel68k" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn68k">
         <div class="verdict-panel">
           <div>
             <h3 class="verdict-lead">Minha escolha #1 (KM coerente): Nissan Sentra 2.0 S Flex CVT 2018/2019 (85.250 km)</h3>
@@ -1630,16 +1871,81 @@
           </div>
 
           <div class="profile-row">
-            <div class="profile-tag">Melhores opções até R$ 56 mil (Santos)</div>
+            <div class="profile-tag">Melhores opções até R$ 53 mil (Santos)</div>
             <div>
-              <div class="profile-car">VW Gol 1.6 MSI 2018 (55.723 km) e Fiat Argo Drive 1.0 2018 (60.685 km)</div>
-              <div class="profile-why">Para economizar abaixo de R$ 56 mil sem cair em ciladas: o Gol 1.6 MSI (R$ 49.890) e o Argo Drive de corrente de comando (R$ 52.890), ambos na Comeri VW Santos. Há 45 opções auditadas até R$ 56 mil no filtro abaixo.</div>
+              <div class="profile-car">Fiat Argo Drive 1.0 2018 (60.685 km) e VW Gol 1.6 MSI 2018 (55.723 km)</div>
+              <div class="profile-why">Quer ver todos os 31 carros até R$ 53.000 ordenados do #01 (melhor compra) ao #31 (última opção)? Abra a aba "Quais eu escolheria até R$ 53.000" acima.</div>
             </div>
             <div class="profile-price-col">
-              <span class="profile-price">R$ 49.890 - 52.890</span>
-              <a class="btn btn-ghost" href="#ranking">Ver no ranking</a>
+              <span class="profile-price">R$ 39.890 - 52.994</span>
+              <button type="button" class="btn btn-outline" data-open-tab="53k">Abrir aba até R$ 53k</button>
             </div>
           </div>
+        </div>
+        </div>
+
+        <div id="tabPanel53k" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn53k" hidden>
+          <div class="verdict-panel">
+            <div>
+              <h3 class="verdict-lead">Até R$ 53.000 (do melhor pro pior): #01 Fiat Argo Drive 1.0 2018 e #02 VW Gol 1.6 MSI 2018</h3>
+              <p class="verdict-text">
+                Regra de ouro abaixo de R$ 53 mil: evite automáticos antigos (PowerShift, I-Motion, Dualogic e DP0/AL4), que foram barrados automaticamente. Todos os 31 carros abaixo são manuais reais anunciados hoje em Santos e Baixada, ordenados do melhor custo-benefício mecânico (#01) até a última opção da prateleira (#31).
+              </p>
+              <ul class="verdict-reasons">
+                <li>
+                  <i class="ph-bold ph-check-square" aria-hidden="true"></i>
+                  <span><strong>#01 Fiat Argo Drive 1.0 2018 (R$ 52.890, 60.685 km):</strong> projeto mais moderno da faixa, motor Firefly com corrente de comando, versão Drive bem equipada e vendido em concessionária oficial em Santos.</span>
+                </li>
+                <li>
+                  <i class="ph-bold ph-check-square" aria-hidden="true"></i>
+                  <span><strong>#02 VW Gol 1.6 MSI 2018 (R$ 49.890, 55.723 km):</strong> escolha #1 se você sobe a Imigrantes com frequência. Motor 1.6 forte, baixa KM, concessionária em Santos e sobram R$ 3.110 para revisão e documentação.</span>
+                </li>
+                <li>
+                  <i class="ph-bold ph-check-square" aria-hidden="true"></i>
+                  <span><strong>#03 Citroën Aircross 1.6 Manual 2018 (R$ 52.994, 53.842 km):</strong> motor 1.6 EC5 robusto, câmbio manual (zero risco AL4) e posição de dirigir alta para valetas de Santos.</span>
+                </li>
+                <li>
+                  <i class="ph-bold ph-warning" aria-hidden="true"></i>
+                  <span><strong>Por que alguns 2018-2019 caíram para o meio/fim:</strong> Ford Ka 1.0/1.5 tem correia banhada a óleo; Sandero 2020 tem 135 mil km; C3 1.5 8V exige cuidado extra com arrefecimento; e Fox/Gol 1.0 8V antigos cobram quase o preço de carros 1.6 melhores.</span>
+                </li>
+              </ul>
+            </div>
+
+            <aside class="verdict-aside" aria-label="Resumo da escolha número 1 até 53 mil">
+              <div class="verdict-aside-title">Escolha #01 até R$ 53.000</div>
+              <div class="verdict-kv">
+                <div class="verdict-kv-row"><span>Modelo</span><strong>Fiat Argo Drive 1.0</strong></div>
+                <div class="verdict-kv-row"><span>Ano / KM</span><strong>2018 / 60.685 km</strong></div>
+                <div class="verdict-kv-row"><span>Preço anunciado</span><strong>R$ 52.890</strong></div>
+                <div class="verdict-kv-row"><span>Folga nos R$ 53k</span><strong>R$ 110</strong></div>
+                <div class="verdict-kv-row"><span>Distribuição</span><strong>Corrente de comando</strong></div>
+                <div class="verdict-kv-row"><span>Localização</span><strong>Comeri VW Santos</strong></div>
+                <div class="verdict-kv-row"><span>Plano B (1.6)</span><strong>Gol 1.6 2018 (R$ 49.890)</strong></div>
+              </div>
+              <a
+                class="btn btn-primary"
+                href="https://www.grupocomeri.com.br/estoque/seminovos/argo-10-firefly-flex-drive-manual-8784392"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Abrir anúncio do #01
+                <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </aside>
+          </div>
+
+          <div class="tier-bar" role="region" aria-label="Filtro por nível do ranking até 53 mil">
+            <div class="tier-summary">Mostrando <strong id="rank53kVisible">31</strong> de <strong id="rank53kTotal">31</strong> carros até R$ 53.000 (ordem: do melhor para o pior)</div>
+            <div class="quick-pills" role="group" aria-label="Filtrar faixa do ranking até 53 mil">
+              <button type="button" class="quick-btn is-active" data-tier53="all">Todos (#01 ao #31)</button>
+              <button type="button" class="quick-btn" data-tier53="1">Tier 1: Topo (#01-#05)</button>
+              <button type="button" class="quick-btn" data-tier53="2">Tier 2: Bons por perfil (#06-#17)</button>
+              <button type="button" class="quick-btn" data-tier53="3">Tier 3: Com ressalva (#18-#25)</button>
+              <button type="button" class="quick-btn" data-tier53="4">Tier 4: Últimas opções (#26-#31)</button>
+            </div>
+          </div>
+
+          <div id="rank53kList" class="rank53-list" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -4992,7 +5298,7 @@
             "km": 92530,
             "gear": "Manual 5M",
             "gearType": "manual",
-            "body": "Sedã",
+            "body": "Hatch",
             "color": "Consultar",
             "engine": "1.0 Flex",
             "hasChain": false,
@@ -5670,8 +5976,189 @@
     }, { threshold: 0.08 });
     document.querySelectorAll(".reveal").forEach((node) => observer.observe(node));
 
+    // Curated mechanical ranking for all cars up to R$ 53.000 (best -> worst)
+    const BUDGET_53K_CAP = 53000;
+    const TIER_LABELS = {
+      1: "Tier 1: Topo da faixa",
+      2: "Tier 2: Bom por perfil",
+      3: "Tier 3: Atenção mecânica",
+      4: "Tier 4: Últimas opções"
+    };
+    const CURATED_53K_ORDER = [
+      { url: "https://www.grupocomeri.com.br/estoque/seminovos/argo-10-firefly-flex-drive-manual-8784392", tier: 1, reason: "Escolha #1 até R$ 53 mil: projeto bem mais moderno que Gol/Fox, motor Firefly de corrente de comando (sem correia dentada ou banhada), versão Drive mais completa, apenas 60.685 km e garantia de concessionária oficial em Santos." },
+      { url: "https://www.grupocomeri.com.br/estoque/seminovos/gol-16-msi-totalflex-trendline-4p-manual-8651656", tier: 1, reason: "Escolha #1 se você sobe muito a Imigrantes: motor 1.6 MSI com sobra de força, apenas 55.723 km, manutenção barata em qualquer oficina de Santos, concessionária oficial e ainda sobram R$ 3.110 no orçamento." },
+      { url: "https://viladoscarros.com.br/veiculo/2769/citroen-aircross-16-16v-start-2330753", tier: 1, reason: "Apenas 53.842 km com motor 1.6 16V EC5 (118 cv) muito robusto e câmbio manual (zero risco do antigo AL4). Ótima posição elevada para valetas de Santos; fica atrás do Argo/Gol só por ser multimarcas e revenda mais lenta." },
+      { url: "https://www.grupocomeri.com.br/estoque/seminovos/argo-10-firefly-flex-drive-manual-8726882", tier: 1, reason: "Mesmo ótimo conjunto do #01 (Argo Drive corrente de comando na Comeri Santos) e 2 anos mais novo (2019/2020), porém com 47 mil km a mais pelo mesmo preço de R$ 52.890. Excelente plano B se o #01 vender antes." },
+      { url: "https://viladoscarros.com.br/veiculo/2967/citroen-aircross-16-16v-start-2336960", tier: 1, reason: "Irmão gêmeo do #03 em Praia Grande (20 min), R$ 3.000 mais barato (sobram R$ 3.003 no teto de 53k) e ainda com 79 mil km muito honestos." },
+      { url: "https://viladoscarros.com.br/veiculo/2977/nissan-march-16-s-16v-2337123", tier: 2, reason: "Motor japonês 1.6 HR16DE de 111 cv com corrente de comando em carro leve: anda muito forte na subida da serra, estaciona em qualquer vaga da praia e sobram R$ 6.008 no caixa." },
+      { url: "https://viladoscarros.com.br/veiculo/2707/chevrolet-spin-18-lt-8v-2329384", tier: 2, reason: "Melhor compra da faixa se você precisa de espaço ou família (710L de porta-malas): apenas 80.000 km e motor GM 1.8 8V de manutenção simples e barata. Pesa apenas o consumo urbano mais alto." },
+      { url: "https://www.grupocomeri.com.br/estoque/seminovos/up-10-tsi-move-up-12v-flex-4p-manual-8639550", tier: 2, reason: "O mais econômico, ágil na estrada (105 cv turbo) e seguro (5 estrelas Latin NCAP) da lista, em concessionária em Santos. Aos 111 mil km, cheque velas/bicos de injeção direta e troca da correia dentada seca." },
+      { url: "https://www.grupocomeri.com.br/estoque/seminovos/versa-16-16v-flex-sl-4p-manual-8809973", tier: 2, reason: "Maior custo-benefício abaixo de R$ 40 mil (sobram R$ 13.110!): versão topo SL, motor japonês 1.6 com corrente de comando, espaço traseiro enorme e vendido na própria Nissan. Só fica em #09 pela idade (checar maresia no elevador)." },
+      { url: "https://www.grupocomeri.com.br/estoque/seminovos/prisma-10-mpfi-joy-8v-flex-4p-manual-8683852", tier: 2, reason: "Sedã 2019 de correia seca (sem risco da correia banhada dos Onix 2020+), 500L de mala, câmbio de 6 marchas e sobram R$ 5.110. Contras: versão Joy bem básica e motor 1.0 sofre carregado na serra." },
+      { url: "https://www.grupocomeri.com.br/estoque/seminovos/fiesta-15-s-hatch-16v-flex-4p-manual-8696980", tier: 2, reason: "Motor 1.5 Sigma 16V de correia SECA (não é banhada) + câmbio manual (zero PowerShift), ótima estabilidade na estrada, em concessionária em Santos com R$ 8.110 de folga. Espaço traseiro é apertado." },
+      { url: "https://www.grupocomeri.com.br/estoque/seminovos/fox-16-mi-rock-in-rio-8v-flex-4p-manual-8482408", tier: 2, reason: "Apenas 60.317 km em um Fox 1.6 série especial completo por R$ 42.890 (sobram R$ 10.110) na Comeri Nissan PG. Fica no meio do ranking pela idade (2013/2014) e motor EA111 8V (exige óleo e arrefecimento em dia)." },
+      { url: "https://www.boqueiraoveiculos.com.br/estoque/2z263d8f4a-2dc4-48f5-af43-8947f08fbb41z46987417-d981-4026-858a-f9572eab81eb", tier: 2, reason: "Sedã Chevrolet de correia seca com 87 mil km dentro de Santos; perde para o Prisma 2019 (#10) por custar R$ 3 mil a mais sendo 3 anos mais velho (confira se é 1.4 LT na loja; se for 1.4, sobe posições)." },
+      { url: "https://www.grupocomeri.com.br/estoque/seminovos/fox-16-mi-8v-flex-4p-manual-8529843", tier: 2, reason: "Fox 1.6 honesto dentro de Santos na concessionária VW, porém 47 mil km mais rodado e R$ 2 mil mais caro que o Fox 1.6 Rock in Rio (#12)." },
+      { url: "https://www.grupocomeri.com.br/estoque/seminovos/up-10-mpi-run-up-12v-flex-4p-manual-8595345", tier: 2, reason: "Motor 1.0 MPI muito econômico e confiável + 5 estrelas de segurança em concessionária em Santos, mas já com 121 mil km e bem mais fraco na serra que o irmão Up! TSI (#08)." },
+      { url: "https://viladoscarros.com.br/veiculo/2773/volkswagen-voyage-16-mi-selecao-8v-2330737", tier: 2, reason: "Sedã 1.6 honesto de manutenção conhecida, mas caro (R$ 49.994) para um 2014 com 129 mil km: o Versa 1.6 SL 2014 (#09) entrega mais carro por R$ 10 mil a menos." },
+      { url: "https://viladoscarros.com.br/veiculo/699/volkswagen-fox-16-mi-8v-2269608", tier: 2, reason: "Fox 1.6 2013 honesto em Santos (100 mil km), porém em multimarcas custando mais caro que os Fox 2013/2014 da própria rede Comeri (#12 e #14)." },
+      { url: "https://www.grupocomeri.com.br/estoque/seminovos/ka-10-ti-vct-flex-se-manual-8379330", tier: 3, reason: "Preço ótimo (R$ 42.890, sobram R$ 10.110) e apenas 65 mil km em Santos, mas cai para Tier 3 porque o motor 1.0 3C usa correia dentada banhada a óleo. Só feche com notas de óleo 5W-20 homologado ou reservando verba para troca preventiva." },
+      { url: "https://viladoscarros.com.br/veiculo/1847/renault-sandero-10-12v-sce-life-2304836", tier: 3, reason: "Modelo 2020 espaçoso com corrente de comando por R$ 43.790, porém já com 134.939 km (forte indício de uso intenso/aplicativo). Exige laudo cautelar rigoroso e teste de embreagem/compressão." },
+      { url: "https://www.grupocomeri.com.br/estoque/seminovos/ka-15-ti-vct-flex-se-manual-8565903", tier: 3, reason: "Motor 1.5 Dragon de 136 cv anda muito na serra, mas combina correia dentada banhada a óleo com 110 mil km: risco mecânico caro se o óleo especificado não foi seguido à risca." },
+      { url: "https://www.grupocomeri.com.br/estoque/seminovos/ka-15-ti-vct-flex-freestyle-manual-8241568", tier: 3, reason: "Versão Freestyle bem completa (ESP, multimídia), porém já com 140.637 km em motor de correia banhada a óleo. Só considere se a concessionária comprovar troca recente do kit." },
+      { url: "https://viladoscarros.com.br/veiculo/2865/volkswagen-fox-10-mpi-trendline-12v-2327968", tier: 3, reason: "Ponto positivo: já usa o ótimo motor 1.0 12V MPI (EA211), muito superior ao antigo 8V. Ponto negativo: custa R$ 49.997, mais caro que o Gol 1.6 2018 com 55 mil km (#02)." },
+      { url: "https://www.grupocomeri.com.br/estoque/seminovos/tucson-20-mpfi-gl-16v-142cv-2wd-gasolina-4p-manual-8758533", tier: 3, reason: "SUV robusto com câmbio manual, porém 2012/2013 só a gasolina, consumo alto (~6,5-7,5 km/l na cidade), 128 mil km e fica em Itanhaém. Só faz sentido para quem roda pouco e quer SUV barato." },
+      { url: "https://viladoscarros.com.br/veiculo/2964/chevrolet-onix-10-mpfi-lt-8v-2336957", tier: 3, reason: "Onix 1a geração de correia seca (sem risco de óleo) com 84 mil km e boa revenda, mas já com 13 anos de uso e motor 1.0 8V bem lento na subida da serra." },
+      { url: "https://viladoscarros.com.br/veiculo/2712/citroen-c3-15-attraction-8v-2329422", tier: 3, reason: "Bonito e confortável, mas o motor 1.5 8V (TU4M) tem histórico sensível de superaquecimento e queima de junta do cabeçote se o arrefecimento foi negligenciado. Prefira os irmãos 1.6 EC5 (#03 e #05)." },
+      { url: "https://viladoscarros.com.br/veiculo/2881/volkswagen-fox-10-mi-8v-2334489", tier: 4, reason: "KM boa (70.900 km), mas R$ 47.983 é muito caro para um 2014 com o antigo motor 1.0 8V EA111 (fraco na estrada). Por menos de R$ 2 mil a mais você leva o Gol 1.6 2018 (#02)." },
+      { url: "https://www.grupocomeri.com.br/estoque/seminovos/fox-10-mi-8v-flex-4p-manual-8509904", tier: 4, reason: "Preço mais justo (R$ 41.890 na Comeri Santos), mas continua sendo o antigo Fox 1.0 8V EA111 de 101 mil km; por R$ 1.000 a mais existe o Fox 1.6 Rock in Rio 60k km (#12)." },
+      { url: "https://viladoscarros.com.br/veiculo/2087/volkswagen-gol-10-mi-city-8v-2268829", tier: 4, reason: "Abaixo de R$ 40 mil, porém versão City muito básica + motor 1.0 8V antigo. Pelo mesmo valor exato (R$ 39.890), o Nissan Versa 1.6 SL (#09) entrega muito mais motor, espaço e segurança." },
+      { url: "https://viladoscarros.com.br/veiculo/2702/chevrolet-onix-10-mpfi-lt-8v-2329364", tier: 4, reason: "Custo-benefício ruim: R$ 51.994 em um Onix 1.0 2016 com 138.000 km. Por apenas R$ 896 a mais você leva o Argo Drive 2018 com 60 mil km e corrente de comando (#01)." },
+      { url: "https://viladoscarros.com.br/veiculo/1846/chevrolet-cobalt-14-sfi-lt-8v-2304828", tier: 4, reason: "Sedã espaçoso, mas 2013 com 138 mil km em multimarcas custando R$ 1.900 a mais que o Nissan Versa 1.6 SL 2014 (#09) de concessionária oficial com menos KM e corrente de comando." },
+      { url: "https://viladoscarros.com.br/veiculo/3012/volkswagen-fox-10-mi-8v-2338898", tier: 4, reason: "Última opção da faixa: junta o motor menos interessante da lista (1.0 8V EA111), alta quilometragem (129.737 km), ano 2014 e preço mais alto que o Fox 1.0 da concessionária (#27) e que o Fox 1.6 60k km (#12)." }
+    ];
+
+    let activeTier53 = "all";
+
+    function getOrdered53kList() {
+      const under53 = CARS.filter((c) => c.price <= BUDGET_53K_CAP);
+      const byUrl = new Map(under53.map((c) => [c.url, c]));
+      const ordered = [];
+      const usedUrls = new Set();
+
+      CURATED_53K_ORDER.forEach((entry) => {
+        const car = byUrl.get(entry.url);
+        if (car) {
+          ordered.push({ car, tier: entry.tier, reason: entry.reason });
+          usedUrls.add(entry.url);
+        }
+      });
+
+      // Include any new cars <= R$ 53k discovered in future tracker runs automatically
+      under53
+        .filter((c) => !usedUrls.has(c.url))
+        .sort((a, b) => a.rank - b.rank)
+        .forEach((car) => {
+          const scoreNum = parseFloat(car.score) || 7.5;
+          const tier = scoreNum >= 8.4 ? 1 : (scoreNum >= 7.8 ? 2 : (scoreNum >= 7.2 ? 3 : 4));
+          ordered.push({ car, tier, reason: `${car.pro} ${car.warn}` });
+        });
+
+      return ordered.map((item, idx) => ({ ...item, pos: idx + 1 }));
+    }
+
+    function renderRanking53k() {
+      const listEl = document.getElementById("rank53kList");
+      const visEl = document.getElementById("rank53kVisible");
+      const totEl = document.getElementById("rank53kTotal");
+      const tabCountEl = document.getElementById("tab53kCount");
+      if (!listEl) return;
+
+      const allOrdered = getOrdered53kList();
+      if (totEl) totEl.textContent = String(allOrdered.length);
+      if (tabCountEl) tabCountEl.textContent = String(allOrdered.length);
+
+      const filtered = activeTier53 === "all"
+        ? allOrdered
+        : allOrdered.filter((item) => String(item.tier) === activeTier53);
+
+      if (visEl) visEl.textContent = String(filtered.length);
+
+      listEl.innerHTML = filtered.map(({ pos, tier, reason, car }) => {
+        const posStr = String(pos).padStart(2, "0");
+        const save = BUDGET_53K_CAP - car.price;
+        const dealerTag = car.dealerType === "concessionaria" ? "Concessionária" : "Multimarcas";
+        const distTag = car.hasChain ? "Corrente de comando" : "Correia dentada";
+        return `
+          <article class="rank53-row is-tier-${tier}">
+            <div class="rank53-pos">
+              <span class="rank53-num">#${posStr}</span>
+              <span class="meta-tag">Nota ${car.score}</span>
+            </div>
+            <div class="rank53-thumb">
+              <img
+                src="${car.img}"
+                alt="${car.brand} ${car.model} ${car.year} na ${car.dealer}"
+                loading="lazy"
+                onerror="this.parentElement.innerHTML='<div class=\\'photo-fallback\\'><i class=\\'ph ph-car-simple\\'></i><span>${car.brand}</span></div>'"
+              >
+            </div>
+            <div>
+              <div class="rank53-meta">
+                <span class="meta-tag ${tier === 1 ? "is-alert" : ""}">${TIER_LABELS[tier]}</span>
+                <span class="meta-tag">${car.distance}</span>
+                <span class="meta-tag">${dealerTag}</span>
+                <span class="meta-tag">${distTag}</span>
+              </div>
+              <h4 class="rank53-title">${car.brand} ${car.model}</h4>
+              <div class="rank53-specs">${car.year} | ${formatKM(car.km)} | ${car.gear} | ${car.engine} | ${car.dealer}</div>
+              <p class="rank53-reason">${reason}</p>
+            </div>
+            <div class="rank53-cta">
+              <div class="rank53-price">${formatBRL(car.price)}</div>
+              <div class="rank53-save">Sobra ${formatBRL(save)} nos 53k</div>
+              <a class="btn ${tier === 1 ? "btn-primary" : "btn-ghost"}" href="${car.url}" target="_blank" rel="noopener noreferrer">
+                Abrir anúncio
+                <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function activateVerdictTab(tabKey, shouldScroll = false) {
+      const btn68 = document.getElementById("tabBtn68k");
+      const btn53 = document.getElementById("tabBtn53k");
+      const panel68 = document.getElementById("tabPanel68k");
+      const panel53 = document.getElementById("tabPanel53k");
+      if (!btn68 || !btn53 || !panel68 || !panel53) return;
+
+      const is53 = tabKey === "53k";
+      btn68.setAttribute("aria-selected", String(!is53));
+      btn53.setAttribute("aria-selected", String(is53));
+      panel68.hidden = is53;
+      panel53.hidden = !is53;
+
+      if (shouldScroll) {
+        const sec = document.getElementById("veredito");
+        if (sec) sec.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    document.querySelectorAll(".verdict-tab").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => activateVerdictTab(tabBtn.dataset.tab, false));
+      tabBtn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          const next = tabBtn.dataset.tab === "68k" ? "53k" : "68k";
+          activateVerdictTab(next, false);
+          document.getElementById(next === "53k" ? "tabBtn53k" : "tabBtn68k").focus();
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-open-tab]").forEach((trigger) => {
+      trigger.addEventListener("click", (e) => {
+        e.preventDefault();
+        activateVerdictTab(trigger.dataset.openTab, true);
+      });
+    });
+
+    document.querySelectorAll("[data-tier53]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTier53 = btn.dataset.tier53;
+        document.querySelectorAll("[data-tier53]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        renderRanking53k();
+      });
+    });
+
+    if (window.location.hash === "#ate-53k") {
+      activateVerdictTab("53k", false);
+    }
+
     syncDynamicMeta();
     renderCars();
+    renderRanking53k();
 
     // When served over HTTP/GitHub Pages, load fresh data/cars.json if available.
     if (window.location.protocol.startsWith("http")) {
@@ -5682,6 +6169,7 @@
             CARS = payload.cars;
             syncDynamicMeta();
             renderCars();
+            renderRanking53k();
           }
         })
         .catch(() => {

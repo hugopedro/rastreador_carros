@@ -9,6 +9,7 @@ from tracker.scorer import (
     classify_region,
     has_timing_chain,
     has_wet_timing_belt,
+    infer_body_type,
     is_mechanical_trap,
     is_suspicious_mileage,
     rank_listings,
@@ -176,6 +177,12 @@ class ScorerTests(unittest.TestCase):
         self.assertFalse(is_suspicious_mileage(recent_argo, reference_year=2026)[0])
         self.assertFalse(is_suspicious_mileage(unreported_km, reference_year=2026)[0])
         self.assertTrue(is_suspicious_mileage(typo_3yo, reference_year=2026)[0])
+
+    def test_infers_gol_city_as_hatch_and_honda_city_as_sedan(self) -> None:
+        gol_city = make_listing(brand="Volkswagen", model="Gol 1.0 MI City 8V")
+        honda_city = make_listing(brand="Honda", model="City 1.5 DX Flex Manual")
+        self.assertEqual(infer_body_type(gol_city), "Hatch")
+        self.assertEqual(infer_body_type(honda_city), "Sedã")
 
 
 if __name__ == "__main__":

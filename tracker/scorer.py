@@ -138,7 +138,9 @@ def infer_body_type(listing: RawListing) -> str:
         return "Minivan"
     if any(k in hay for k in ("2008", "tracker", "duster", "captur", "cactus", "kicks", "creta", "t-cross", "nivus", "ecosport", "tucson", "aircross", "tiggo")):
         return "SUV"
-    if any(k in hay for k in ("sentra", "versa", "city", "corolla", "civic", "cronos", "voyage", "hb20s", "onix plus", "prisma", "logan", "virtus", "jetta", "ka sedan", "cobalt", "cruze")):
+    if "honda" in hay and "city" in hay:
+        return "Sedã"
+    if any(k in hay for k in ("sentra", "versa", "corolla", "civic", "cronos", "voyage", "hb20s", "onix plus", "prisma", "logan", "virtus", "jetta", "ka sedan", "cobalt", "cruze")):
         return "Sedã"
     return "Hatch"
 
