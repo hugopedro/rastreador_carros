@@ -7,6 +7,12 @@ DEFAULT_MAX_PRICE = 68000
 DEFAULT_MIN_YEAR = 2013
 DEFAULT_MAX_KM = 150000
 
+# Suspiciously low mileage thresholds (possible digit typo or odometer rollback)
+SUSPICIOUS_KM_MIN_AGE_YEARS = 5
+SUSPICIOUS_KM_PER_YEAR_THRESHOLD = 3000
+SUSPICIOUS_KM_FLOOR = 5000
+SUSPICIOUS_KM_FLOOR_MIN_AGE = 3
+
 HTTP_HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from datetime import date
 
 from .config import (
     DEFAULT_MAX_KM,
@@ -11,6 +12,10 @@ from .config import (
     EXCLUDED_CITIES,
     HARD_REJECT_KEYWORDS,
     REGION_DISTANCE_MAP,
+    SUSPICIOUS_KM_FLOOR,
+    SUSPICIOUS_KM_FLOOR_MIN_AGE,
+    SUSPICIOUS_KM_MIN_AGE_YEARS,
+    SUSPICIOUS_KM_PER_YEAR_THRESHOLD,
     TIMING_CHAIN_PATTERNS,
 )
 from .models import RawListing, ScoredCar
@@ -81,6 +86,38 @@ def has_wet_timing_belt(listing: RawListing) -> bool:
     return False
 
 
+def is_suspicious_mileage(
+    listing: RawListing,
+    reference_year: int | None = None,
+) -> tuple[bool, str]:
+    """Flag unrealistically low mileage for vehicle age (likely digit typo or rollback)."""
+    if listing.km <= 0 or listing.year_num <= 0:
+        return False, ""
+
+    current_year = reference_year or date.today().year
+    age = current_year - listing.year_num
+    if age < SUSPICIOUS_KM_FLOOR_MIN_AGE:
+        return False, ""
+
+    km_per_year = listing.km / age
+    km_fmt = f"{listing.km:,}".replace(",", ".")
+    kpy_fmt = f"{int(round(km_per_year)):,}".replace(",", ".")
+
+    if listing.km < SUSPICIOUS_KM_FLOOR:
+        return (
+            True,
+            f"KM extremamente baixa ({km_fmt} km em {age} anos, ~{kpy_fmt} km/ano): provável erro de digitação ou adulteração.",
+        )
+
+    if age >= SUSPICIOUS_KM_MIN_AGE_YEARS and km_per_year < SUSPICIOUS_KM_PER_YEAR_THRESHOLD:
+        return (
+            True,
+            f"KM anômala ({km_fmt} km em {age} anos, ~{kpy_fmt} km/ano): possível erro de digitação (ex.: dígito faltando) ou adulteração.",
+        )
+
+    return False, ""
+
+
 def infer_body_type(listing: RawListing) -> str:
     hay = f"{listing.brand} {listing.model}".lower()
     if any(k in hay for k in ("2008", "tracker", "duster", "captur", "cactus", "kicks", "creta", "t-cross", "nivus", "ecosport", "tucson", "aircross")):
@@ -104,9 +141,16 @@ def infer_engine_label(listing: RawListing) -> str:
     return f"{disp} Flex".strip() if disp else "Flex"
 
 
-def build_technical_notes(listing: RawListing, chain: bool, wet_belt: bool, region: str) -> tuple[str, str]:
+def build_technical_notes(
+    listing: RawListing,
+    chain: bool,
+    wet_belt: bool,
+    region: str,
+    suspicious_km: bool = False,
+    suspicious_reason: str = "",
+) -> tuple[str, str]:
     pro_parts: list[str] = []
-    if listing.km and listing.km <= 50000:
+    if listing.km and listing.km <= 50000 and not suspicious_km:
         pro_parts.append(f"Baixa quilometragem ({listing.km:,} km).".replace(",", "."))
     if chain:
         pro_parts.append("Motor com corrente de comando (menor custo preventivo).")
@@ -119,7 +163,15 @@ def build_technical_notes(listing: RawListing, chain: bool, wet_belt: bool, regi
     if not pro_parts:
         pro_parts.append("Bom equilíbrio entre ano, quilometragem e liquidez na região.")
 
-    if wet_belt:
+    if suspicious_km:
+        warn = (
+            f"ALERTA DE KM SUSPEITA: {suspicious_reason} "
+            "Peça foto do painel ligado, manual carimbado e placa antes de visitar; "
+            "confira DOT dos pneus e leitura da central via scanner na cautelar."
+        )
+        if wet_belt:
+            warn += " Atenção adicional: motor com correia dentada banhada a óleo."
+    elif wet_belt:
         warn = (
             "Atenção crítica: motor com correia dentada banhada a óleo. "
             "Só feche com comprovação rigorosa do óleo homologado em dia e inspeção da correia."
@@ -136,9 +188,14 @@ def build_technical_notes(listing: RawListing, chain: bool, wet_belt: bool, regi
     return " ".join(pro_parts), warn
 
 
-def score_listing(listing: RawListing, max_price: int = DEFAULT_MAX_PRICE) -> float:
+def score_listing(
+    listing: RawListing,
+    max_price: int = DEFAULT_MAX_PRICE,
+    reference_year: int | None = None,
+) -> float:
     """Compute a 0.0 - 10.0 technical buyer score tailored for Santos + region."""
     score = 6.2
+    suspicious_km, _ = is_suspicious_mileage(listing, reference_year=reference_year)
 
     # Year freshness (up to +1.3)
     if listing.year_num >= 2024:
@@ -152,8 +209,10 @@ def score_listing(listing: RawListing, max_price: int = DEFAULT_MAX_PRICE) -> fl
     elif listing.year_num >= 2015:
         score += 0.3
 
-    # Mileage efficiency (up to +1.2)
-    if 0 < listing.km <= 35000:
+    # Mileage efficiency (up to +1.2; penalized if odometer looks anomalous for vehicle age)
+    if suspicious_km:
+        score -= 0.4
+    elif 0 < listing.km <= 35000:
         score += 1.2
     elif 35000 < listing.km <= 60000:
         score += 0.9
@@ -191,6 +250,7 @@ def rank_listings(
     raw_listings: list[RawListing],
     max_price: int = DEFAULT_MAX_PRICE,
     top_n: int = 28,
+    reference_year: int | None = None,
 ) -> tuple[list[ScoredCar], list[dict]]:
     """Filter traps, score valid cars, and return (top_ranked, rejected_audit_log)."""
     candidates: list[ScoredCar] = []
@@ -209,10 +269,18 @@ def rank_listings(
         region, distance = classify_region(item)
         chain = has_timing_chain(item)
         wet_belt = has_wet_timing_belt(item)
+        suspicious_km, suspicious_reason = is_suspicious_mileage(item, reference_year=reference_year)
         body = infer_body_type(item)
         engine = infer_engine_label(item)
-        numeric = score_listing(item, max_price=max_price)
-        pro, warn = build_technical_notes(item, chain=chain, wet_belt=wet_belt, region=region)
+        numeric = score_listing(item, max_price=max_price, reference_year=reference_year)
+        pro, warn = build_technical_notes(
+            item,
+            chain=chain,
+            wet_belt=wet_belt,
+            region=region,
+            suspicious_km=suspicious_km,
+            suspicious_reason=suspicious_reason,
+        )
         gear_type = "auto" if ("automát" in item.gear.lower() or "cvt" in item.gear.lower()) else "manual"
 
         badge = "Automático confiável" if gear_type == "auto" else ("Seminovo econômico" if item.year_num >= 2023 else "Custo-benefício")
@@ -220,6 +288,8 @@ def rank_listings(
             badge = "SUV automático"
         elif body == "Sedã" and gear_type == "auto":
             badge = "Sedã automático"
+        if suspicious_km:
+            badge = "Verificar KM (suspeita)"
 
         candidates.append(
             ScoredCar(
@@ -249,15 +319,18 @@ def rank_listings(
                 warn=warn,
                 url=item.url,
                 img=item.img,
+                suspiciousKm=suspicious_km,
             )
         )
 
-    candidates.sort(key=lambda c: (-c.numericScore, c.km if c.km > 0 else 999999, c.price))
+    candidates.sort(key=lambda c: (-c.numericScore, c.suspiciousKm, c.km if c.km > 0 else 999999, c.price))
     top = candidates[:top_n]
+    pick_assigned = False
     for idx, car in enumerate(top, start=1):
         car.rank = idx
-        if idx == 1:
+        if not pick_assigned and not car.suspiciousKm:
             car.isPick = True
             car.badge = "Escolha #1 geral"
+            pick_assigned = True
 
     return top, rejected

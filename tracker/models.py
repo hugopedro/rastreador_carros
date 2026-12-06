@@ -60,6 +60,7 @@ class ScoredCar:
     warn: str
     url: str
     img: str
+    suspiciousKm: bool = False
 
     def to_frontend_dict(self) -> dict:
         payload = asdict(self)

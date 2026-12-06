@@ -43,9 +43,10 @@ Todos os anúncios brutos coletados passam por regras determinísticas definidas
   - Câmbios problemáticos: `PowerShift`, `Dualogic`, `I-Motion`, `Easytronic`, automatizados monoembreagem e PSA automáticos pré-2018 (`AL4`).
   - Motos, utilitários comerciais pesados, modelos muito antigos (`< 2013`), quilometragem acima de `150.000 km` e importados premium antigos ("resto de rico" como Audi/BMW/Mercedes/Chrysler nessa faixa).
   - Cidades fora do raio prático de quem mora em Santos (ex.: Taubaté, Campinas, Limeira, Indaiatuba, Sorocaba).
-- **Inteligência mecânica:**
+- **Inteligência mecânica e antifraude de hodômetro:**
   - Reconhece motores com **corrente de comando** (Hyundai Gamma/Kappa/TGDI, Nissan HR16DE/MR20DE, Honda i-VTEC, Toyota Dual VVT-i, Fiat Firefly, Renault SCe 1.6, GM 1.4 Turbo Ecotec) e dá bônus de confiabilidade.
   - Detecta motores com **correia dentada banhada a óleo** (Chevrolet Onix/Tracker 1.0 2020+ e Ford Ka 1.5 Dragon 2019+), aplica penalidade no score e gera alerta obrigatório no card exigindo comprovação de óleo homologado.
+  - Detecta **quilometragem anômala / suspeita de erro de digitação ou adulteração** (veículos com `>= 5` anos e média `< 3.000 km/ano`, ou `>= 3` anos com `< 5.000 km`), remove o bônus automático de baixa KM, impede que assumam o `#1`, adiciona o selo `Verificar KM (suspeita)` e gera roteiro de verificação no card.
   - Distingue **Peugeot/Citroën 2018+ com câmbio japonês Aisin EAT6 (6 marchas)** do antigo AL4.
 - **Classificação geográfica para Santos:**
   - Mapeia cidade/bairro em `santos` (0 min), `baixada` (São Vicente 10 min, Guarujá 15 min via balsa, Praia Grande 20 min, Itanhaém/Peruíbe 50-60 min) e `abc_sp` (Diadema 40 min, Saúde 48 min, Indianópolis 55 min subindo a Imigrantes).

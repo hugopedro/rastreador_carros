@@ -80,9 +80,10 @@ def main() -> int:
     print(f"\nColeta concluída: {len(raw_listings)} anúncios brutos | {len(rejected)} barrados | {len(ranked)} ranqueados")
     print(f"Arquivos gerados: {raw_path.name}, {cars_path.name}\n")
     for car in ranked[:10]:
+        flag = " [KM SUSPEITA]" if car.suspiciousKm else ""
         print(
             f"  #{car.rank:02d} | {car.score} | R$ {car.price:6,} | {car.year:9} | "
-            f"{car.km:7,} km | {car.gear:14} | {car.brand} {car.model[:32]} ({car.distance})"
+            f"{car.km:7,} km | {car.gear:14} | {car.brand} {car.model[:32]} ({car.distance}){flag}"
         )
     return 0
 

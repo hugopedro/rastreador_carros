@@ -10,6 +10,7 @@ from tracker.scorer import (
     has_timing_chain,
     has_wet_timing_belt,
     is_mechanical_trap,
+    is_suspicious_mileage,
     rank_listings,
     score_listing,
 )
@@ -27,7 +28,7 @@ def make_listing(**overrides) -> RawListing:
         "year": "2018/2019",
         "year_num": 2019,
         "price": 67890,
-        "km": 15007,
+        "km": 62000,
         "gear": "Automático 6M",
         "color": "Cinza",
         "url": "https://example.com/hb20",
@@ -112,12 +113,61 @@ class ScorerTests(unittest.TestCase):
             price=59890,
             url="https://example.com/3",
         )
-        ranked, rejected = rank_listings([older_high_km, powershift, hb20], max_price=68000)
+        ranked, rejected = rank_listings([older_high_km, powershift, hb20], max_price=68000, reference_year=2026)
         self.assertEqual(len(ranked), 2)
         self.assertEqual(len(rejected), 1)
         self.assertEqual(ranked[0].model, hb20.model)
         self.assertTrue(ranked[0].isPick)
-        self.assertGreater(score_listing(hb20), score_listing(older_high_km))
+        self.assertFalse(ranked[0].suspiciousKm)
+        self.assertGreater(score_listing(hb20, reference_year=2026), score_listing(older_high_km, reference_year=2026))
+
+    def test_flags_suspicious_low_mileage_and_prevents_rank_one_pick(self) -> None:
+        suspicious_hb20 = make_listing(
+            model="HB20 1.6 Comfort Plus Automático",
+            year="2018/2019",
+            year_num=2019,
+            price=67890,
+            km=15007,
+            url="https://example.com/hb20-suspicious",
+        )
+        coherent_sentra = make_listing(
+            brand="Nissan",
+            model="Sentra 2.0 S Flex CVT Automático",
+            year="2018/2019",
+            year_num=2019,
+            price=67990,
+            km=85250,
+            gear="CVT Automático",
+            city="São Paulo",
+            address="Indianópolis, São Paulo",
+            url="https://example.com/sentra-coherent",
+        )
+        flagged, reason = is_suspicious_mileage(suspicious_hb20, reference_year=2026)
+        self.assertTrue(flagged)
+        self.assertIn("15.007", reason)
+
+        ranked, _ = rank_listings([suspicious_hb20, coherent_sentra], max_price=68000, reference_year=2026)
+        self.assertEqual(ranked[0].brand, "Nissan")
+        self.assertTrue(ranked[0].isPick)
+        self.assertFalse(ranked[0].suspiciousKm)
+
+        self.assertEqual(ranked[1].brand, "Hyundai")
+        self.assertFalse(ranked[1].isPick)
+        self.assertTrue(ranked[1].suspiciousKm)
+        self.assertEqual(ranked[1].badge, "Verificar KM (suspeita)")
+        self.assertNotIn("Baixa quilometragem", ranked[1].pro)
+        self.assertIn("ALERTA DE KM SUSPEITA", ranked[1].warn)
+
+    def test_allows_coherent_low_mileage_and_flags_extreme_floor_typos(self) -> None:
+        normal_ka_2020 = make_listing(brand="Ford", model="Ka 1.5 SE Plus", year_num=2020, km=30162)
+        recent_argo = make_listing(brand="Fiat", model="Argo 1.0 Drive", year_num=2025, km=3500)
+        unreported_km = make_listing(brand="Honda", model="City 1.5", year_num=2018, km=0)
+        typo_3yo = make_listing(brand="Hyundai", model="HB20 1.0 Sense", year_num=2023, km=1200)
+
+        self.assertFalse(is_suspicious_mileage(normal_ka_2020, reference_year=2026)[0])
+        self.assertFalse(is_suspicious_mileage(recent_argo, reference_year=2026)[0])
+        self.assertFalse(is_suspicious_mileage(unreported_km, reference_year=2026)[0])
+        self.assertTrue(is_suspicious_mileage(typo_3yo, reference_year=2026)[0])
 
 
 if __name__ == "__main__":
