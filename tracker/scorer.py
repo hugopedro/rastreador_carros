@@ -1,0 +1,263 @@
+"""Mechanical audit, anti-trap filtering, regional classification, and scoring."""
+
+from __future__ import annotations
+
+import re
+
+from .config import (
+    DEFAULT_MAX_KM,
+    DEFAULT_MAX_PRICE,
+    DEFAULT_MIN_YEAR,
+    EXCLUDED_CITIES,
+    HARD_REJECT_KEYWORDS,
+    REGION_DISTANCE_MAP,
+    TIMING_CHAIN_PATTERNS,
+)
+from .models import RawListing, ScoredCar
+
+
+def is_excluded_city(listing: RawListing) -> bool:
+    hay = f"{listing.city} {listing.dealer} {listing.address}".lower()
+    return any(city in hay for city in EXCLUDED_CITIES)
+
+
+def classify_region(listing: RawListing) -> tuple[str, str]:
+    city_low = listing.city.strip().lower()
+    if city_low in REGION_DISTANCE_MAP:
+        return REGION_DISTANCE_MAP[city_low]
+
+    hay = f"{listing.city} {listing.address} {listing.dealer}".lower()
+    # Check non-Santos cities first so street names like "Av. Santos Dumont, Guarujá" don't misclassify.
+    for key, (region, label) in REGION_DISTANCE_MAP.items():
+        if key != "santos" and key in hay:
+            return region, label
+    if "santos" in hay:
+        return REGION_DISTANCE_MAP["santos"]
+    return "baixada", f"{listing.city} (Região)"
+
+
+def is_mechanical_trap(listing: RawListing) -> tuple[bool, str]:
+    """Return (True, reason) if vehicle fails mechanical reliability or scope filters."""
+    text = f"{listing.brand} {listing.model} {listing.gear} {listing.raw_text}".lower()
+
+    for bad in HARD_REJECT_KEYWORDS:
+        if bad in text:
+            return True, f"rejeitado por regra anti-cilada ({bad})"
+
+    # Reject pre-2018 PSA automatics (4-speed AL4); allow 2018+ Aisin 6-speed EAT6.
+    is_psa = any(b in text for b in ("peugeot", "citroën", "citroen"))
+    is_auto = "automát" in text or "automat" in text or "eat6" in text
+    if is_psa and is_auto and listing.year_num and listing.year_num < 2018 and "eat6" not in text:
+        return True, "PSA automático pré-2018 (risco câmbio AL4)"
+
+    if listing.year_num and listing.year_num < DEFAULT_MIN_YEAR:
+        return True, f"ano abaixo do mínimo ({listing.year_num})"
+
+    if listing.km > DEFAULT_MAX_KM:
+        return True, f"quilometragem acima do teto ({listing.km} km)"
+
+    if is_excluded_city(listing):
+        return True, f"fora do raio Santos/Baixada/ABC ({listing.city})"
+
+    return False, ""
+
+
+def has_timing_chain(listing: RawListing) -> bool:
+    hay = f"{listing.brand} {listing.model}".lower()
+    # Chevrolet Onix 2020+ and Ford Ka 1.5 Dragon use wet timing belt (not chain).
+    if "onix" in hay and listing.year_num >= 2020:
+        return False
+    if "ka" in hay and "1.5" in hay:
+        return False
+    return any(b in hay and m in hay for b, m in TIMING_CHAIN_PATTERNS)
+
+
+def has_wet_timing_belt(listing: RawListing) -> bool:
+    hay = f"{listing.brand} {listing.model}".lower()
+    if any(k in hay for k in ("onix", "tracker 1.0", "tracker 1.2")) and listing.year_num >= 2020:
+        return True
+    if "ka" in hay and "1.5" in hay and listing.year_num >= 2019:
+        return True
+    return False
+
+
+def infer_body_type(listing: RawListing) -> str:
+    hay = f"{listing.brand} {listing.model}".lower()
+    if any(k in hay for k in ("2008", "tracker", "duster", "captur", "cactus", "kicks", "creta", "t-cross", "nivus", "ecosport", "tucson", "aircross")):
+        return "SUV"
+    if any(k in hay for k in ("sentra", "versa", "city", "corolla", "civic", "cronos", "voyage", "hb20s", "onix plus", "prisma", "logan", "virtus", "jetta", "ka sedan")):
+        return "Sedã"
+    return "Hatch"
+
+
+def infer_engine_label(listing: RawListing) -> str:
+    hay = f"{listing.brand} {listing.model}"
+    m = re.search(r"\b(1\.0|1\.2|1\.3|1\.4|1\.5|1\.6|1\.8|2\.0)\b", hay)
+    disp = m.group(1) if m else ""
+    low = hay.lower()
+    if "tgdi" in low or "tsi" in low or "turbo" in low:
+        return f"{disp} Turbo Flex".strip()
+    if "firefly" in low:
+        return f"{disp} Firefly Flex".strip()
+    if "sce" in low:
+        return f"{disp} 16V SCe Flex".strip()
+    return f"{disp} Flex".strip() if disp else "Flex"
+
+
+def build_technical_notes(listing: RawListing, chain: bool, wet_belt: bool, region: str) -> tuple[str, str]:
+    pro_parts: list[str] = []
+    if listing.km and listing.km <= 50000:
+        pro_parts.append(f"Baixa quilometragem ({listing.km:,} km).".replace(",", "."))
+    if chain:
+        pro_parts.append("Motor com corrente de comando (menor custo preventivo).")
+    if "automát" in listing.gear.lower() or "cvt" in listing.gear.lower():
+        pro_parts.append(f"Conforto do câmbio {listing.gear} no trânsito urbano e na serra.")
+    if listing.dealer_type == "concessionaria":
+        pro_parts.append("Anunciado em concessionária oficial com estrutura de garantia.")
+    if region == "abc_sp":
+        pro_parts.append("Veículo de SP/ABC com menor exposição histórica à maresia.")
+    if not pro_parts:
+        pro_parts.append("Bom equilíbrio entre ano, quilometragem e liquidez na região.")
+
+    if wet_belt:
+        warn = (
+            "Atenção crítica: motor com correia dentada banhada a óleo. "
+            "Só feche com comprovação rigorosa do óleo homologado em dia e inspeção da correia."
+        )
+    elif "cvt" in listing.gear.lower():
+        warn = "Verifique se já houve troca preventiva do fluido CVT (60-80 mil km) e faça laudo cautelar completo."
+    elif listing.km >= 95000:
+        warn = "Quilometragem perto/acima de 100 mil km: valide revisões de correia, velas, amortecedores e histórico cautelar."
+    elif region in ("santos", "baixada"):
+        warn = "Veículo de região litorânea: subir no elevador para inspecionar assoalho, escapamento e longarinas contra maresia."
+    else:
+        warn = "Agende visita antes de subir a serra e exija laudo cautelar 100% aprovado."
+
+    return " ".join(pro_parts), warn
+
+
+def score_listing(listing: RawListing, max_price: int = DEFAULT_MAX_PRICE) -> float:
+    """Compute a 0.0 - 10.0 technical buyer score tailored for Santos + region."""
+    score = 6.2
+
+    # Year freshness (up to +1.3)
+    if listing.year_num >= 2024:
+        score += 1.25
+    elif listing.year_num >= 2021:
+        score += 1.0
+    elif listing.year_num >= 2019:
+        score += 0.85
+    elif listing.year_num >= 2017:
+        score += 0.55
+    elif listing.year_num >= 2015:
+        score += 0.3
+
+    # Mileage efficiency (up to +1.2)
+    if 0 < listing.km <= 35000:
+        score += 1.2
+    elif 35000 < listing.km <= 60000:
+        score += 0.9
+    elif 60000 < listing.km <= 85000:
+        score += 0.6
+    elif 85000 < listing.km <= 110000:
+        score += 0.25
+
+    # Transmission & powertrain reliability
+    is_auto = "automát" in listing.gear.lower() or "cvt" in listing.gear.lower()
+    if is_auto:
+        score += 0.55
+    if has_timing_chain(listing):
+        score += 0.55
+    if has_wet_timing_belt(listing):
+        score -= 0.35
+
+    # Engine strength for Imigrantes/Anchieta highway climbs
+    if re.search(r"\b(1\.5|1\.6|1\.8|2\.0|turbo|tgdi|tsi)\b", f"{listing.brand} {listing.model}".lower()):
+        score += 0.4
+
+    # Official dealership & budget headroom
+    if listing.dealer_type == "concessionaria":
+        score += 0.35
+    savings = max_price - listing.price
+    if savings >= 8000:
+        score += 0.35
+    elif savings >= 4000:
+        score += 0.2
+
+    return round(min(9.8, max(5.0, score)), 1)
+
+
+def rank_listings(
+    raw_listings: list[RawListing],
+    max_price: int = DEFAULT_MAX_PRICE,
+    top_n: int = 28,
+) -> tuple[list[ScoredCar], list[dict]]:
+    """Filter traps, score valid cars, and return (top_ranked, rejected_audit_log)."""
+    candidates: list[ScoredCar] = []
+    rejected: list[dict] = []
+
+    for item in raw_listings:
+        if item.price > max_price:
+            rejected.append({"model": f"{item.brand} {item.model}", "price": item.price, "reason": "acima do teto"})
+            continue
+
+        is_trap, reason = is_mechanical_trap(item)
+        if is_trap:
+            rejected.append({"model": f"{item.brand} {item.model}", "price": item.price, "reason": reason, "url": item.url})
+            continue
+
+        region, distance = classify_region(item)
+        chain = has_timing_chain(item)
+        wet_belt = has_wet_timing_belt(item)
+        body = infer_body_type(item)
+        engine = infer_engine_label(item)
+        numeric = score_listing(item, max_price=max_price)
+        pro, warn = build_technical_notes(item, chain=chain, wet_belt=wet_belt, region=region)
+        gear_type = "auto" if ("automát" in item.gear.lower() or "cvt" in item.gear.lower()) else "manual"
+
+        badge = "Automático confiável" if gear_type == "auto" else ("Seminovo econômico" if item.year_num >= 2023 else "Custo-benefício")
+        if body == "SUV" and gear_type == "auto":
+            badge = "SUV automático"
+        elif body == "Sedã" and gear_type == "auto":
+            badge = "Sedã automático"
+
+        candidates.append(
+            ScoredCar(
+                rank=0,
+                isPick=False,
+                region=region,
+                distance=distance,
+                brand=item.brand,
+                model=item.model,
+                year=item.year,
+                yearNum=item.year_num,
+                price=item.price,
+                km=item.km,
+                gear=item.gear,
+                gearType=gear_type,
+                body=body,
+                color=item.color,
+                engine=engine,
+                hasChain=chain,
+                dealerType=item.dealer_type,
+                dealer=item.dealer,
+                address=item.address,
+                score=f"{numeric:.1f}/10",
+                numericScore=numeric,
+                badge=badge,
+                pro=pro,
+                warn=warn,
+                url=item.url,
+                img=item.img,
+            )
+        )
+
+    candidates.sort(key=lambda c: (-c.numericScore, c.km if c.km > 0 else 999999, c.price))
+    top = candidates[:top_n]
+    for idx, car in enumerate(top, start=1):
+        car.rank = idx
+        if idx == 1:
+            car.isPick = True
+            car.badge = "Escolha #1 geral"
+
+    return top, rejected

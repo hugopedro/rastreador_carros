@@ -1,7 +1,104 @@
 # rastreador_carros
 
-Guia interativo com 28 carros usados reais até R$ 68.000 pesquisados em Santos, Baixada Santista, ABC Paulista e SP Sul (corredor Imigrantes/Anchieta), com filtros por região, câmbio, carroceria, preço, comparador lado a lado, radar OLX/portais e checklist de maresia.
+Sistema completo em Python + painel estático (`index.html`) para rastrear, filtrar, auditar mecanicamente e ranquear os melhores carros usados até **R$ 68.000** à venda em **Santos, Baixada Santista, ABC Paulista e SP Sul (corredor Imigrantes/Anchieta)**.
 
-## Como usar
+---
 
-Abra o arquivo `index.html` diretamente no navegador (ou publique via **GitHub Pages** em *Settings > Pages > Branch: main / root*).
+## Como o sistema chegou nos 28 carros (Arquitetura do Rastreamento)
+
+```text
+[1. Coleta ao vivo]                   [2. Auditoria & Score]                [3. Publicação]
+tracker/collectors.py                 tracker/scorer.py                     tracker/publisher.py
+ ├── HTTP + BeautifulSoup              ├── Filtro geográfico                 ├── data/raw_listings.json
+ │   ├── Grupo Comeri (Litoral SP)     │   (Santos, Baixada, ABC/SP Sul)     ├── data/cars.json
+ │   ├── Vila dos Carros (Santos/PG)   ├── Filtro anti-ciladas               └── index.html (sync + fetch)
+ │   └── Boqueirão Veículos (Santos)   │   (PowerShift, Dualogic, I-Motion,
+ └── Playwright SPA (opcional)         │    AL4 pré-2018, motos, luxo antigo)
+     ├── Absoluta Chevrolet (Litoral)  ├── Classificador de motor
+     ├── Grupo Sinal (ABC / SP Sul)    │   (corrente vs. correia banhada)
+     ├── Reauto / 313 / Ponto Com      └── Nota técnica 0 a 10
+     └── Auto Esporte (São Vicente)        (ano, km, câmbio, folga no teto)
+```
+
+### 1. Coleta de estoques reais (`tracker/collectors.py`)
+
+O rastreador trabalha em **duas camadas** e respeita bloqueios anti-bot:
+
+- **Camada HTTP direta (`BeautifulSoup`, sem precisar de navegador):**
+  - **Grupo Comeri** (`grupocomeri.com.br/estoque/seminovos`): concessionárias oficiais VW, Nissan e Omoda em Santos, Guarujá, Praia Grande, Itanhaém e Peruíbe.
+  - **Vila dos Carros** (`viladoscarros.com.br`): shopping de automóveis em Santos (`location[]=1`) e Praia Grande (`location[]=2`), ordenado por menor preço.
+  - **Boqueirão Veículos** (`boqueiraoveiculos.com.br`) e **Prestes Multimarcas** (`prestesmultimarcas.com.br`).
+- **Camada SPA via Playwright (`--with-browser`):**
+  - **Absoluta Chevrolet** (Santos, Guarujá e Praia Grande).
+  - **Grupo Sinal** (Diadema/ABC e unidades do corredor Imigrantes/Anchieta em SP Zona Sul).
+  - **Lojas AutoConf:** Reauto Veículos (Santos), 313 Multimarcas (Santos), Ponto Com Automóveis (Santos) e Auto Esporte Multimarcas (São Vicente).
+- **Respeito a proteção anti-bot (OLX, Webmotors, Mercado Livre):**
+  - Quando uma fonte responde com `HTTP 403` ou desafio anti-bot/CAPTCHA, o coletor **pula imediatamente** sem tentar burlar. No `index.html`, essas plataformas aparecem no bloco **Radar OLX e portais** com links pré-filtrados para Santos, Baixada Santista e ABC.
+
+### 2. Motor de filtro anti-ciladas e pontuação (`tracker/scorer.py`)
+
+Todos os anúncios brutos coletados passam por regras determinísticas definidas em `tracker/config.py` e `tracker/scorer.py`:
+
+- **Rejeição automática (barrados):**
+  - Câmbios problemáticos: `PowerShift`, `Dualogic`, `I-Motion`, `Easytronic`, automatizados monoembreagem e PSA automáticos pré-2018 (`AL4`).
+  - Motos, utilitários comerciais pesados, modelos muito antigos (`< 2013`), quilometragem acima de `150.000 km` e importados premium antigos ("resto de rico" como Audi/BMW/Mercedes/Chrysler nessa faixa).
+  - Cidades fora do raio prático de quem mora em Santos (ex.: Taubaté, Campinas, Limeira, Indaiatuba, Sorocaba).
+- **Inteligência mecânica:**
+  - Reconhece motores com **corrente de comando** (Hyundai Gamma/Kappa/TGDI, Nissan HR16DE/MR20DE, Honda i-VTEC, Toyota Dual VVT-i, Fiat Firefly, Renault SCe 1.6, GM 1.4 Turbo Ecotec) e dá bônus de confiabilidade.
+  - Detecta motores com **correia dentada banhada a óleo** (Chevrolet Onix/Tracker 1.0 2020+ e Ford Ka 1.5 Dragon 2019+), aplica penalidade no score e gera alerta obrigatório no card exigindo comprovação de óleo homologado.
+  - Distingue **Peugeot/Citroën 2018+ com câmbio japonês Aisin EAT6 (6 marchas)** do antigo AL4.
+- **Classificação geográfica para Santos:**
+  - Mapeia cidade/bairro em `santos` (0 min), `baixada` (São Vicente 10 min, Guarujá 15 min via balsa, Praia Grande 20 min, Itanhaém/Peruíbe 50-60 min) e `abc_sp` (Diadema 40 min, Saúde 48 min, Indianópolis 55 min subindo a Imigrantes).
+
+### 3. Exportação e painel interativo (`tracker/publisher.py` + `index.html`)
+
+- Gera `data/raw_listings.json` (dump bruto + log de carros barrados e motivos) e `data/cars.json` (ranking pronto para o frontend).
+- Quando hospedado em HTTP (ex.: **GitHub Pages**), o `index.html` carrega `data/cars.json` automaticamente; quando aberto localmente via `file://`, usa o snapshot embutido em `FALLBACK_CARS`.
+
+---
+
+## Estrutura do projeto
+
+```text
+rastreador_carros/
+├── index.html                        # Painel interativo (filtros, comparador 3x, tema claro/escuro, checklist)
+├── run_tracker.py                    # CLI principal do rastreador
+├── requirements.txt                  # Dependências Python
+├── tracker/
+│   ├── config.py                     # Regras de preço, cidades aceitas/excluídas, blacklist e motores
+│   ├── models.py                     # Modelos tipados (RawListing, ScoredCar)
+│   ├── collectors.py                 # Coletores HTTP (BeautifulSoup) + SPA opcional (Playwright)
+│   ├── scorer.py                     # Filtro anti-ciladas, detector de motor/câmbio e ranking técnico
+│   └── publisher.py                  # Exporta JSON e sincroniza index.html
+├── data/
+│   ├── cars.json                     # Ranking auditado servido ao index.html
+│   └── raw_listings.json             # Última coleta bruta + log de rejeições
+├── tests/
+│   └── test_scorer.py                # Testes unitários das regras mecânicas e geográficas
+└── .github/workflows/
+    └── update-cars.yml               # GitHub Actions (execução manual ou diária)
+```
+
+---
+
+## Como rodar localmente
+
+```bash
+pip install -r requirements.txt
+
+# 1. Rodar coleta rápida (fontes HTTP: Comeri, Vila dos Carros, Boqueirão)
+python run_tracker.py --max-price 68000 --top 28 --sync-html
+
+# 2. (Opcional) Rodar coleta completa incluindo lojas SPA (Absoluta, Sinal, Reauto, 313, Auto Esporte SV)
+pip install playwright
+playwright install chromium
+python run_tracker.py --max-price 68000 --top 28 --with-browser --sync-html
+
+# 3. Rodar os testes unitários
+python -m unittest discover -s tests -v
+```
+
+## Publicação (GitHub Pages + Atualização Automática)
+
+1. Ative o **GitHub Pages** em *Settings > Pages > Source: Deploy from a branch (`main` / `/ (root)`)*.
+2. O workflow [update-cars.yml](.github/workflows/update-cars.yml) pode ser disparado manualmente na aba **Actions** (ou roda todo dia às 09h BRT) para atualizar `data/cars.json` e `index.html`.

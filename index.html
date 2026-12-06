@@ -1923,7 +1923,8 @@
   <script>
     const BUDGET_CAP = 68000;
 
-    const CARS = [
+    /* CARS_DATA_START */
+    const FALLBACK_CARS = [
       {
         rank: 1,
         isPick: true,
@@ -2654,6 +2655,9 @@
         img: "https://s3.amazonaws.com/adset.images/a284b49b-cd36-499d-b16d-af206c9a020520261204160029.jpeg"
       }
     ];
+    /* CARS_DATA_END */
+
+    let CARS = FALLBACK_CARS;
 
     const state = {
       search: "",
@@ -3020,6 +3024,21 @@
     document.querySelectorAll(".reveal").forEach((node) => observer.observe(node));
 
     renderCars();
+
+    // When served over HTTP/GitHub Pages, load fresh data/cars.json if available.
+    if (window.location.protocol.startsWith("http")) {
+      fetch("./data/cars.json", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((payload) => {
+          if (payload && Array.isArray(payload.cars) && payload.cars.length > 0) {
+            CARS = payload.cars;
+            renderCars();
+          }
+        })
+        .catch(() => {
+          // Keeps embedded FALLBACK_CARS snapshot silently.
+        });
+    }
   </script>
 </body>
 </html>

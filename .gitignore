@@ -3,3 +3,9 @@ Thumbs.db
 desktop.ini
 .vscode/
 *.log
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
