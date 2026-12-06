@@ -73,12 +73,14 @@ def parse_year(text: str) -> tuple[str, int]:
 
 def infer_gear(text: str) -> str:
     low = text.lower()
+    if "automatizado" in low or "dualogic" in low or "i-motion" in low or "powershift" in low or "easy'r" in low:
+        return "Automatizado"
     if "cvt" in low or "xtronic" in low or "x-tronic" in low:
         return "CVT Automático"
-    if "eat6" in low or "automático" in low or "automatico" in low or re.search(r"\baut\.?\b", low):
+    if "eat6" in low or "at6" in low or "6 marchas" in low:
         return "Automático 6M"
-    if "automatizado" in low or "dualogic" in low or "i-motion" in low or "powershift" in low:
-        return "Automatizado"
+    if "automático" in low or "automatico" in low or re.search(r"\baut\.?\b", low):
+        return "Automático"
     return "Manual 5M"
 
 

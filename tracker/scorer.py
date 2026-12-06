@@ -55,6 +55,18 @@ def is_mechanical_trap(listing: RawListing) -> tuple[bool, str]:
     if is_psa and is_auto and listing.year_num and listing.year_num < 2018 and "eat6" not in text:
         return True, "PSA automático pré-2018 (risco câmbio AL4)"
 
+    # Reject pre-2018 Ford EcoSport/Fiesta/Focus automatics (disguised PowerShift DPS6).
+    is_ford_ps = "ford" in text and any(m in text for m in ("ecosport", "fiesta", "focus"))
+    if is_ford_ps and is_auto and listing.year_num and listing.year_num <= 2017:
+        return True, "Ford automático pré-2018 (risco câmbio PowerShift)"
+
+    # Reject pre-2018 Renault Sandero/Logan/Duster/Clio automatics without CVT (DP0/AL4 or Easy'R).
+    is_renault_al4 = "renault" in text and any(
+        m in text for m in ("sandero", "logan", "duster", "symbol", "clio", "scenic", "megane")
+    )
+    if is_renault_al4 and is_auto and "cvt" not in text and listing.year_num and listing.year_num <= 2017:
+        return True, "Renault automático pré-2018 (risco câmbio DP0/AL4 ou Easy'R)"
+
     if listing.year_num and listing.year_num < DEFAULT_MIN_YEAR:
         return True, f"ano abaixo do mínimo ({listing.year_num})"
 
@@ -82,6 +94,8 @@ def has_wet_timing_belt(listing: RawListing) -> bool:
     if any(k in hay for k in ("onix", "tracker 1.0", "tracker 1.2")) and listing.year_num >= 2020:
         return True
     if "ka" in hay and "1.5" in hay and listing.year_num >= 2019:
+        return True
+    if "ka" in hay and "1.0" in hay and listing.year_num >= 2015:
         return True
     return False
 
@@ -120,9 +134,11 @@ def is_suspicious_mileage(
 
 def infer_body_type(listing: RawListing) -> str:
     hay = f"{listing.brand} {listing.model}".lower()
-    if any(k in hay for k in ("2008", "tracker", "duster", "captur", "cactus", "kicks", "creta", "t-cross", "nivus", "ecosport", "tucson", "aircross")):
+    if any(k in hay for k in ("spin", "livina", "meriva", "idea")):
+        return "Minivan"
+    if any(k in hay for k in ("2008", "tracker", "duster", "captur", "cactus", "kicks", "creta", "t-cross", "nivus", "ecosport", "tucson", "aircross", "tiggo")):
         return "SUV"
-    if any(k in hay for k in ("sentra", "versa", "city", "corolla", "civic", "cronos", "voyage", "hb20s", "onix plus", "prisma", "logan", "virtus", "jetta", "ka sedan")):
+    if any(k in hay for k in ("sentra", "versa", "city", "corolla", "civic", "cronos", "voyage", "hb20s", "onix plus", "prisma", "logan", "virtus", "jetta", "ka sedan", "cobalt", "cruze")):
         return "Sedã"
     return "Hatch"
 
@@ -175,6 +191,11 @@ def build_technical_notes(
         warn = (
             "Atenção crítica: motor com correia dentada banhada a óleo. "
             "Só feche com comprovação rigorosa do óleo homologado em dia e inspeção da correia."
+        )
+    elif ("c3" in f"{listing.brand} {listing.model}".lower() or "208" in f"{listing.brand} {listing.model}".lower()) and "1.5" in listing.model.lower():
+        warn = (
+            "Motor 1.5 8V (TU4M) exige atenção rigorosa ao sistema de arrefecimento e junta do cabeçote: "
+            "verifique reservatório limpo com aditivo e histórico de manutenção."
         )
     elif "cvt" in listing.gear.lower():
         warn = "Verifique se já houve troca preventiva do fluido CVT (60-80 mil km) e faça laudo cautelar completo."
@@ -249,7 +270,7 @@ def score_listing(
 def rank_listings(
     raw_listings: list[RawListing],
     max_price: int = DEFAULT_MAX_PRICE,
-    top_n: int = 28,
+    top_n: int = 0,
     reference_year: int | None = None,
 ) -> tuple[list[ScoredCar], list[dict]]:
     """Filter traps, score valid cars, and return (top_ranked, rejected_audit_log)."""
@@ -324,7 +345,7 @@ def rank_listings(
         )
 
     candidates.sort(key=lambda c: (-c.numericScore, c.suspiciousKm, c.km if c.km > 0 else 999999, c.price))
-    top = candidates[:top_n]
+    top = candidates[:top_n] if top_n and top_n > 0 else candidates
     pick_assigned = False
     for idx, car in enumerate(top, start=1):
         car.rank = idx

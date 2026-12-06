@@ -30,7 +30,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run tracker pipeline
-        run: python run_tracker.py --max-price "${{ inputs.max_price || '68000' }}" --top 28 --sync-html
+        run: python run_tracker.py --max-price "${{ inputs.max_price || '68000' }}" --top 0 --sync-html
 
       - name: Commit updated inventory if changed
         run: |

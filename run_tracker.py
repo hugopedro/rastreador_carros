@@ -25,7 +25,12 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--min-price", type=int, default=DEFAULT_MIN_PRICE, help="Preço mínimo (R$)")
     parser.add_argument("--max-price", type=int, default=DEFAULT_MAX_PRICE, help="Teto de preço (R$)")
-    parser.add_argument("--top", type=int, default=28, help="Quantidade de carros no ranking final")
+    parser.add_argument(
+        "--top",
+        type=int,
+        default=0,
+        help="Limite de carros no ranking final (0 = incluir todos os válidos sem corte)",
+    )
     parser.add_argument(
         "--with-browser",
         action="store_true",

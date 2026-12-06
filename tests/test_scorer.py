@@ -46,6 +46,8 @@ class ScorerTests(unittest.TestCase):
             make_listing(brand="Fiat", model="Punto 1.6 Essence Dualogic", year_num=2016),
             make_listing(brand="Volkswagen", model="Fox 1.6 I-Motion", year_num=2015),
             make_listing(brand="Citroën", model="C3 1.6 Exclusive Automático", year_num=2015, gear="Automático"),
+            make_listing(brand="Ford", model="EcoSport 2.0 SE 16V", year_num=2014, gear="Automático"),
+            make_listing(brand="Renault", model="Sandero 1.6 Stepway 16V", year_num=2013, gear="Automático"),
             make_listing(brand="Audi", model="Q3 2.0 TFSI", year_num=2014),
             make_listing(city="Taubaté", dealer="Grupo Sinal Taubaté", address="Taubaté"),
         ]
@@ -71,15 +73,21 @@ class ScorerTests(unittest.TestCase):
         onix_new = make_listing(brand="Chevrolet", model="Onix Plus 1.0 Turbo LT", year_num=2022)
         onix_old = make_listing(brand="Chevrolet", model="Onix 1.4 Activ", year_num=2018)
         ka_15 = make_listing(brand="Ford", model="Ka 1.5 SE Plus", year_num=2020)
+        ka_10 = make_listing(brand="Ford", model="Ka 1.0 Ti-VCT SE", year_num=2021)
+        c3_firefly = make_listing(brand="Citroën", model="C3 1.0 Firefly Live Pack", year_num=2024)
+        sandero_sce = make_listing(brand="Renault", model="Sandero 1.0 12V SCe Life", year_num=2020)
 
         self.assertTrue(has_timing_chain(hb20))
         self.assertFalse(has_wet_timing_belt(hb20))
+        self.assertTrue(has_timing_chain(c3_firefly))
+        self.assertTrue(has_timing_chain(sandero_sce))
 
         self.assertFalse(has_timing_chain(onix_new))
         self.assertTrue(has_wet_timing_belt(onix_new))
 
         self.assertFalse(has_wet_timing_belt(onix_old))
         self.assertTrue(has_wet_timing_belt(ka_15))
+        self.assertTrue(has_wet_timing_belt(ka_10))
 
     def test_classifies_regions_around_santos(self) -> None:
         self.assertEqual(classify_region(make_listing(city="Santos"))[0], "santos")

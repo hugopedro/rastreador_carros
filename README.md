@@ -4,7 +4,7 @@ Sistema completo em Python + painel estático (`index.html`) para rastrear, filt
 
 ---
 
-## Como o sistema chegou nos 28 carros (Arquitetura do Rastreamento)
+## Como o sistema monta o catálogo completo (Arquitetura do Rastreamento)
 
 ```text
 [1. Coleta ao vivo]                   [2. Auditoria & Score]                [3. Publicação]
@@ -40,12 +40,12 @@ O rastreador trabalha em **duas camadas** e respeita bloqueios anti-bot:
 Todos os anúncios brutos coletados passam por regras determinísticas definidas em `tracker/config.py` e `tracker/scorer.py`:
 
 - **Rejeição automática (barrados):**
-  - Câmbios problemáticos: `PowerShift`, `Dualogic`, `I-Motion`, `Easytronic`, automatizados monoembreagem e PSA automáticos pré-2018 (`AL4`).
+  - Câmbios problemáticos: `PowerShift` (incluindo Ford EcoSport/Fiesta/Focus automáticos pré-2018 mesmo sem o nome no título), `Dualogic`, `I-Motion`, `Easytronic`, automatizados monoembreagem, PSA automáticos pré-2018 (`AL4`) e Renault Sandero/Logan/Duster automáticos pré-2018 sem CVT (`DP0/AL4` e `Easy'R`).
   - Motos, utilitários comerciais pesados, modelos muito antigos (`< 2013`), quilometragem acima de `150.000 km` e importados premium antigos ("resto de rico" como Audi/BMW/Mercedes/Chrysler nessa faixa).
   - Cidades fora do raio prático de quem mora em Santos (ex.: Taubaté, Campinas, Limeira, Indaiatuba, Sorocaba).
 - **Inteligência mecânica e antifraude de hodômetro:**
-  - Reconhece motores com **corrente de comando** (Hyundai Gamma/Kappa/TGDI, Nissan HR16DE/MR20DE, Honda i-VTEC, Toyota Dual VVT-i, Fiat Firefly, Renault SCe 1.6, GM 1.4 Turbo Ecotec) e dá bônus de confiabilidade.
-  - Detecta motores com **correia dentada banhada a óleo** (Chevrolet Onix/Tracker 1.0 2020+ e Ford Ka 1.5 Dragon 2019+), aplica penalidade no score e gera alerta obrigatório no card exigindo comprovação de óleo homologado.
+  - Reconhece motores com **corrente de comando** (Hyundai Gamma/Kappa/TGDI, Nissan HR16DE/MR20DE, Honda i-VTEC, Toyota Dual VVT-i, Fiat/Citroën Firefly, Renault SCe, GM 1.4 Turbo Ecotec) e dá bônus de confiabilidade.
+  - Detecta motores com **correia dentada banhada a óleo** (Chevrolet Onix/Tracker 1.0 2020+, Ford Ka 1.5 Dragon 2019+ e Ford Ka 1.0 3C Ti-VCT 2015+), aplica penalidade no score e gera alerta obrigatório no card exigindo comprovação de óleo homologado.
   - Detecta **quilometragem anômala / suspeita de erro de digitação ou adulteração** (veículos com `>= 5` anos e média `< 3.000 km/ano`, ou `>= 3` anos com `< 5.000 km`), remove o bônus automático de baixa KM, impede que assumam o `#1`, adiciona o selo `Verificar KM (suspeita)` e gera roteiro de verificação no card.
   - Distingue **Peugeot/Citroën 2018+ com câmbio japonês Aisin EAT6 (6 marchas)** do antigo AL4.
 - **Classificação geográfica para Santos:**
@@ -87,13 +87,13 @@ rastreador_carros/
 ```bash
 pip install -r requirements.txt
 
-# 1. Rodar coleta rápida (fontes HTTP: Comeri, Vila dos Carros, Boqueirão)
-python run_tracker.py --max-price 68000 --top 28 --sync-html
+# 1. Rodar coleta rápida (fontes HTTP: Comeri, Vila dos Carros, Boqueirão) mantendo todos os válidos (R$ 38k a R$ 68k)
+python run_tracker.py --max-price 68000 --top 0 --sync-html
 
 # 2. (Opcional) Rodar coleta completa incluindo lojas SPA (Absoluta, Sinal, Reauto, 313, Auto Esporte SV)
 pip install playwright
 playwright install chromium
-python run_tracker.py --max-price 68000 --top 28 --with-browser --sync-html
+python run_tracker.py --max-price 68000 --top 0 --with-browser --sync-html
 
 # 3. Rodar os testes unitários
 python -m unittest discover -s tests -v
