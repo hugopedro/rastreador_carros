@@ -1,0 +1,3025 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Melhores Carros Usados até R$ 68.000 em Santos e Arredores | Pesquisa ao Vivo</title>
+  <meta name="description" content="Seleção auditada com 28 carros usados reais à venda hoje em Santos, Baixada Santista, ABC Paulista e Corredor Imigrantes (SP Sul) até R$ 68.000, com veredito técnico.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%23c8321a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='15' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <style>
+    :root {
+      --bg: #f3f3f0;
+      --surface: #ffffff;
+      --surface-alt: #eaeae5;
+      --ink: #121316;
+      --ink-muted: #4b505a;
+      --ink-subtle: #666c78;
+      --border: #d4d5ce;
+      --border-strong: #121316;
+      --accent: #c8321a;
+      --accent-hover: #a52612;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(200, 50, 26, 0.09);
+      --radius: 2px;
+      --shadow-card: 0 1px 0 rgba(18, 19, 22, 0.06), 0 8px 24px -16px rgba(18, 19, 22, 0.16);
+      --font-sans: 'Outfit', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --z-header: 40;
+      --z-compare: 50;
+      --z-modal: 60;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0f1114;
+        --surface: #171a1f;
+        --surface-alt: #1e2229;
+        --ink: #f1f2f4;
+        --ink-muted: #a4acb8;
+        --ink-subtle: #828b99;
+        --border: #2a2f38;
+        --border-strong: #e4e6eb;
+        --accent: #ec4d33;
+        --accent-hover: #ff6248;
+        --accent-ink: #0f1114;
+        --accent-soft: rgba(236, 77, 51, 0.14);
+        --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 28px -18px rgba(0, 0, 0, 0.7);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0f1114;
+      --surface: #171a1f;
+      --surface-alt: #1e2229;
+      --ink: #f1f2f4;
+      --ink-muted: #a4acb8;
+      --ink-subtle: #828b99;
+      --border: #2a2f38;
+      --border-strong: #e4e6eb;
+      --accent: #ec4d33;
+      --accent-hover: #ff6248;
+      --accent-ink: #0f1114;
+      --accent-soft: rgba(236, 77, 51, 0.14);
+      --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 28px -18px rgba(0, 0, 0, 0.7);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+      padding-bottom: 5.5rem;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.15;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 0.75rem 1rem;
+      font-weight: 700;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 0.5rem;
+      top: 0.5rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-header);
+      height: 64px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0 0.85rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--border-strong);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.98);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.875rem;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease, color 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-alt);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Hero - Asymmetric 62/38 Split */
+    .hero {
+      padding: 2.75rem 0 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 2.5rem;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.15rem;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .hero-title {
+      font-family: var(--font-sans);
+      font-size: clamp(2.15rem, 3.9vw, 3.45rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      max-width: 17ch;
+    }
+
+    .hero-subtext {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      max-width: 50ch;
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 1rem;
+      max-width: 540px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      padding: 0.85rem 1rem;
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Hero Featured Dossier Card */
+    .hero-dossier {
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .dossier-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 1rem;
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .dossier-photo-wrap {
+      aspect-ratio: 16 / 10;
+      background: var(--surface-alt);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dossier-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-dossier:hover .dossier-photo-wrap img {
+      transform: scale(1.03);
+    }
+
+    .dossier-body {
+      padding: 1.1rem 1.25rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    .dossier-name {
+      font-family: var(--font-sans);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .dossier-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+      padding: 0.65rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .dossier-specs span {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      color: var(--ink-subtle);
+      margin-bottom: 0.1rem;
+    }
+
+    .dossier-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: auto;
+    }
+
+    .dossier-price {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+    }
+
+    /* Section Base */
+    .section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 72px;
+    }
+
+    .section-head {
+      margin-bottom: 2rem;
+      max-width: 68ch;
+    }
+
+    .section-title {
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--ink-muted);
+    }
+
+    /* Verdict Section */
+    .verdict-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 6px solid var(--accent);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .verdict-lead {
+      font-family: var(--font-sans);
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 0.85rem;
+    }
+
+    .verdict-text {
+      color: var(--ink-muted);
+      margin-bottom: 1.15rem;
+    }
+
+    .verdict-reasons {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .verdict-reasons li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.9375rem;
+    }
+
+    .verdict-reasons i {
+      color: var(--accent);
+      font-size: 1.1rem;
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    .verdict-aside {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .verdict-aside-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+
+    .verdict-kv {
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.875rem;
+    }
+
+    .verdict-kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .verdict-kv-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .verdict-kv-row span {
+      color: var(--ink-muted);
+    }
+
+    .verdict-kv-row strong {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      text-align: right;
+    }
+
+    /* Runner-up profiles */
+    .profile-list {
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .profile-row {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr) auto;
+      gap: 1.25rem;
+      align-items: center;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .profile-car {
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .profile-why {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .profile-price-col {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .profile-price {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.45rem;
+    }
+
+    /* Filters & Controls */
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      margin-bottom: 1.75rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr 1fr;
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .field input[type="search"],
+    .field select {
+      min-height: 44px;
+      padding: 0 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      color: var(--ink);
+    }
+
+    .field input[type="search"]::placeholder {
+      color: var(--ink-subtle);
+    }
+
+    .field input[type="range"] {
+      accent-color: var(--accent);
+      height: 40px;
+      cursor: pointer;
+    }
+
+    .filter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .filter-meta strong {
+      font-family: var(--font-mono);
+      color: var(--ink);
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .quick-btn {
+      min-height: 44px;
+      padding: 0.5rem 0.85rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .quick-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .quick-btn.is-active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    /* Vehicle Grid - 2 Column Technical Cards */
+    .car-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .car-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .car-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .car-card.is-pick {
+      border: 2px solid var(--accent);
+    }
+
+    .car-photo-wrap {
+      aspect-ratio: 16 / 10;
+      background: var(--surface-alt);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .car-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 1rem;
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .car-head {
+      padding: 1rem 1.25rem 0.85rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .car-rank-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .rank-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: var(--radius);
+    }
+
+    .car-card.is-pick .rank-badge {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .meta-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .car-title {
+      font-family: var(--font-sans);
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .car-price-wrap {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .car-price {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .car-savings {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+    }
+
+    .car-specs-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-cell {
+      background: var(--surface);
+      padding: 0.6rem 0.85rem;
+    }
+
+    .spec-k {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--ink-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .spec-v {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .car-body {
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    .car-dealer {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .car-dealer i {
+      font-size: 1rem;
+      color: var(--ink);
+      margin-top: 0.15rem;
+      flex-shrink: 0;
+    }
+
+    .car-dealer strong {
+      color: var(--ink);
+    }
+
+    .car-notes {
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      line-height: 1.48;
+    }
+
+    .note-pro, .note-warn {
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius);
+      border-left: 3px solid var(--border-strong);
+      background: var(--surface-alt);
+    }
+
+    .note-warn {
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .note-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 0.15rem;
+      color: var(--ink);
+    }
+
+    .car-footer {
+      padding: 0.85rem 1.25rem 1.1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: auto;
+    }
+
+    .score-pill {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .score-pill i {
+      color: var(--accent);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .compare-btn {
+      min-height: 44px;
+      padding: 0.58rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.16s ease;
+    }
+
+    .compare-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .compare-btn.is-selected {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-sans);
+      font-size: 1.25rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .empty-state p {
+      color: var(--ink-muted);
+      margin-bottom: 1.15rem;
+    }
+
+    /* OLX & Portals Radar */
+    .radar-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .radar-list {
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .radar-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .radar-item h3 {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .radar-item p {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .radar-price {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .radar-source {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-subtle);
+    }
+
+    .portal-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .portal-box h3 {
+      font-family: var(--font-sans);
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .portal-box p {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .portal-links {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .portal-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.875rem;
+      transition: border-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .portal-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateX(2px);
+    }
+
+    /* Traps / Avoid Section */
+    .avoid-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border-strong);
+    }
+
+    .avoid-item {
+      background: var(--surface);
+      padding: 1.4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .avoid-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .avoid-item h3 {
+      font-family: var(--font-sans);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .avoid-price {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .avoid-item p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* Interactive Checklist Santos */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .check-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .check-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .check-card input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 0.15rem;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-card.is-checked {
+      background: var(--surface-alt);
+      border-color: var(--accent);
+    }
+
+    .check-card strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .check-card span {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    /* Sticky Comparison Bar & Modal */
+    .compare-tray {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: var(--z-compare);
+      background: var(--ink);
+      color: var(--bg);
+      border-top: 2px solid var(--accent);
+      padding: 0.85rem 1.5rem;
+      transform: translateY(110%);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .compare-tray.is-visible {
+      transform: translateY(0);
+    }
+
+    .compare-tray-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .compare-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    .compare-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.65rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .compare-chip button {
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      padding: 0;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-modal);
+      background: rgba(10, 12, 16, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      color: var(--ink);
+      border: 2px solid var(--border-strong);
+      width: 100%;
+      max-width: 980px;
+      max-height: 88dvh;
+      overflow: auto;
+      padding: 1.5rem;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-head h2 {
+      font-family: var(--font-sans);
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      text-align: left;
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .compare-table th {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      width: 150px;
+    }
+
+    .compare-table td strong {
+      font-family: var(--font-mono);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 2.5rem 0;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .verdict-panel,
+      .radar-grid {
+        grid-template-columns: 1fr;
+      }
+      .filter-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 2rem 0 2.5rem;
+      }
+      .hero-stats {
+        grid-template-columns: 1fr;
+        max-width: none;
+      }
+      .profile-row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+      .profile-price-col {
+        text-align: left;
+      }
+      .filter-row,
+      .car-grid,
+      .avoid-grid,
+      .checklist-grid {
+        grid-template-columns: 1fr;
+      }
+      .car-specs-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .car-head {
+        flex-direction: column;
+      }
+      .car-price-wrap {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#main-content">
+        <span class="brand-mark" aria-hidden="true"><i class="ph-bold ph-car-simple"></i></span>
+        <span>Guia Automotivo Santos e Região</span>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#veredito">Minha escolha</a></li>
+          <li><a href="#ranking">28 carros hoje</a></li>
+          <li><a href="#radar-olx">OLX e portais</a></li>
+          <li><a href="#evitar">Ciladas</a></li>
+          <li><a href="#checklist">Checklist Santos</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro ou escuro">
+          <i class="ph-bold ph-moon" aria-hidden="true"></i>
+          <span>Tema</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">Santos + Baixada Santista + ABC e SP Sul / Teto R$ 68.000 / 05/12/2026</span>
+          <h1 class="hero-title">Os 28 melhores usados até R$ 68 mil em Santos e arredores</h1>
+          <p class="hero-subtext">
+            Pesquisa ao vivo nos pátios de Santos, São Vicente, Guarujá, Praia Grande, Peruíbe, Diadema e corredor da Imigrantes (SP Sul), filtrando mecânica confiável.
+          </p>
+          <div class="hero-actions">
+            <a href="#veredito" class="btn btn-primary">
+              <i class="ph-bold ph-trophy" aria-hidden="true"></i>
+              Ver minha escolha
+            </a>
+            <a href="#ranking" class="btn btn-outline">
+              <i class="ph-bold ph-sliders-horizontal" aria-hidden="true"></i>
+              Filtrar os 28 carros
+            </a>
+          </div>
+
+          <div class="hero-stats" aria-label="Resumo da pesquisa">
+            <div class="stat-box">
+              <div class="stat-value">28</div>
+              <div class="stat-label">Anúncios reais selecionados</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">7 cidades</div>
+              <div class="stat-label">Santos, Baixada, ABC e SP Sul</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">16 AT/CVT</div>
+              <div class="stat-label">Automáticos confiáveis até R$ 68k</div>
+            </div>
+          </div>
+        </div>
+
+        <article class="hero-dossier" aria-label="Escolha número 1 do guia">
+          <div class="dossier-bar">
+            <span>ESCOLHA #01 PARA COMPRAR HOJE</span>
+            <span>CONCESSIONÁRIA OFICIAL</span>
+          </div>
+          <div class="dossier-photo-wrap">
+            <img
+              src="https://s3.amazonaws.com/adset.images/3cb8f09e-c2a9-40d5-bf24-ac1708898d7520261203175019.jpeg"
+              alt="Hyundai HB20 1.6 Comfort Plus Automático 2018/2019 cinza na Comeri Nissan Santos"
+              loading="eager"
+              onerror="this.parentElement.innerHTML='<div class=\'photo-fallback\'><i class=\'ph ph-car-profile\' style=\'font-size:2rem\'></i><span>Hyundai HB20 1.6 AT 2019 - Comeri Nissan Santos</span></div>'"
+            >
+          </div>
+          <div class="dossier-body">
+            <h2 class="dossier-name">Hyundai HB20 1.6 Comfort Plus Automático</h2>
+            <div class="dossier-specs">
+              <div><span>Ano</span>2018/2019</div>
+              <div><span>Quilometragem</span>15.007 km</div>
+              <div><span>Câmbio</span>AT 6 marchas</div>
+            </div>
+            <div class="car-dealer">
+              <i class="ph-bold ph-map-pin" aria-hidden="true"></i>
+              <span><strong>Comeri Nissan Santos</strong> - Av. Washington Luís, 105, Vila Mathias</span>
+            </div>
+            <div class="dossier-footer">
+              <div class="dossier-price">R$ 67.890</div>
+              <a
+                class="btn btn-primary"
+                href="https://www.grupocomeri.com.br/estoque/seminovos/hb20-16-comfort-plus-16v-flex-4p-automatico-7745090"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Abrir anúncio
+                <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VEREDITO -->
+    <section id="veredito" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Qual eu compraria hoje em Santos e arredores</h2>
+          <p class="section-desc">
+            Abrindo a busca para a Baixada Santista e o corredor da Imigrantes (40 a 55 minutos de Santos), aparecem opções de nível superior e carros de São Paulo com menos exposição à maresia.
+          </p>
+        </div>
+
+        <div class="verdict-panel">
+          <div>
+            <h3 class="verdict-lead">Minha escolha #1 (sem sair de Santos): Hyundai HB20 1.6 Comfort Plus Automático 2018/2019 (15.007 km)</h3>
+            <p class="verdict-text">
+              Entre mais de 260 anúncios reais analisados na Baixada Santista, ABC e São Paulo abaixo de R$ 68.000, este HB20 na Comeri Nissan Santos continua imbatível se a quilometragem de 15.007 km se confirmar na vistoria. Se você topar subir 55 minutos pela Imigrantes buscando um carro maior ou mais novo (e sem histórico de maresia), duas opções em Indianópolis mudam o jogo: o Nissan Sentra 2.0 CVT 2019 e o HB20 1.6 Vision AT 2021.
+            </p>
+            <ul class="verdict-reasons">
+              <li>
+                <i class="ph-bold ph-check-square" aria-hidden="true"></i>
+                <span><strong>Mecânica à prova de surpresas:</strong> motor Gamma 1.6 usa corrente de comando (sem correia banhada a óleo) e o câmbio AT6 é um dos mais duráveis do Brasil.</span>
+              </li>
+              <li>
+                <i class="ph-bold ph-check-square" aria-hidden="true"></i>
+                <span><strong>Perfeito para Santos e serra:</strong> compacto para manobrar em garagem antiga da orla, confortável no anda-e-para dos canais e sobe a Imigrantes com sobra de força.</span>
+              </li>
+              <li>
+                <i class="ph-bold ph-check-square" aria-hidden="true"></i>
+                <span><strong>Vantagem de subir a serra (alternativa SP):</strong> carros do ABC e de SP Sul costumam ter assoalho livre de maresia e entregam porte de sedã médio (Sentra 2.0 CVT) pelo mesmo teto de R$ 68 mil.</span>
+              </li>
+              <li>
+                <i class="ph-bold ph-warning" aria-hidden="true"></i>
+                <span><strong>Condição para fechar o HB20 de Santos:</strong> exigir laudo cautelar, conferir revisões feitas por tempo (1 vez por ano) e validar a quilometragem no scanner e desgaste de pedais/pneus.</span>
+              </li>
+            </ul>
+          </div>
+
+          <aside class="verdict-aside" aria-label="Resumo técnico da escolha principal">
+            <div class="verdict-aside-title">Ficha rápida da escolha #01</div>
+            <div class="verdict-kv">
+              <div class="verdict-kv-row"><span>Preço anunciado</span><strong>R$ 67.890</strong></div>
+              <div class="verdict-kv-row"><span>Folga no orçamento</span><strong>R$ 110</strong></div>
+              <div class="verdict-kv-row"><span>Motor / Distribuição</span><strong>1.6 16V / Corrente</strong></div>
+              <div class="verdict-kv-row"><span>Câmbio</span><strong>AT 6 marchas</strong></div>
+              <div class="verdict-kv-row"><span>Quilometragem</span><strong>15.007 km</strong></div>
+              <div class="verdict-kv-row"><span>Localização</span><strong>Vila Mathias, Santos</strong></div>
+              <div class="verdict-kv-row"><span>Telefone da loja</span><strong>(13) 3202-8101</strong></div>
+            </div>
+            <a
+              class="btn btn-primary"
+              href="https://www.grupocomeri.com.br/estoque/seminovos/hb20-16-comfort-plus-16v-flex-4p-automatico-7745090"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Abrir anúncio
+              <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </aside>
+        </div>
+
+        <div class="profile-list" aria-label="Alternativas por perfil de comprador">
+          <div class="profile-row">
+            <div class="profile-tag">Melhor achado subindo a Imigrantes (55 min)</div>
+            <div>
+              <div class="profile-car">Nissan Sentra 2.0 S CVT 2018/2019 (85.250 km) - SP Zona Sul</div>
+              <div class="profile-why">Grupo Sinal Indianópolis (Av. Moreira Guimarães, 367, saída direta da Imigrantes). Sedã médio japonês de verdade (140 cv, corrente de comando, CVT, 503L de mala e menos risco de maresia), 5 anos mais novo que o Corolla de Santos pelo mesmo preço.</div>
+            </div>
+            <div class="profile-price-col">
+              <span class="profile-price">R$ 67.990</span>
+              <a class="btn btn-ghost" href="https://www.gruposinal.com.br/veiculos/detalhes/nissan-sentra-20-s-16vstart-7fa670d" target="_blank" rel="noopener noreferrer">Abrir anúncio</a>
+            </div>
+          </div>
+
+          <div class="profile-row">
+            <div class="profile-tag">Melhor hatch AT mais novo com ESP (55 min)</div>
+            <div>
+              <div class="profile-car">Hyundai HB20 1.6 Vision Automático 2020/2021 (78.870 km) - SP Zona Sul</div>
+              <div class="profile-why">Grupo Sinal Indianópolis (Av. Rubem Berta, 1.120). Se o HB20 2019 de Santos já tiver saído ou você quiser a geração atual com controle de estabilidade (ESP), este mantém o motor 1.6 corrente + AT6.</div>
+            </div>
+            <div class="profile-price-col">
+              <span class="profile-price">R$ 67.990</span>
+              <a class="btn btn-ghost" href="https://www.gruposinal.com.br/veiculos/detalhes/hyundai-hb20-16-16v-vision-4fe8a12" target="_blank" rel="noopener noreferrer">Abrir anúncio</a>
+            </div>
+          </div>
+
+          <div class="profile-row">
+            <div class="profile-tag">Melhor Onix AT sem correia banhada (15 min)</div>
+            <div>
+              <div class="profile-car">Chevrolet Onix 1.4 Activ Automático 2018 (49.666 km) - Guarujá</div>
+              <div class="profile-why">Absoluta Chevrolet Guarujá (Av. Santos Dumont, 951, 15 min via balsa). Motor 1.4 SPE/4 de correia seca + câmbio AT6 com menos de 50 mil km em concessionária oficial Chevrolet.</div>
+            </div>
+            <div class="profile-price-col">
+              <span class="profile-price">R$ 67.990</span>
+              <a class="btn btn-ghost" href="https://www.absolutachevroletsantos.com.br/seminovos/vdp#?dealershipview=true&filterconfigkey=VsrBRAdminConfigT3_BAC&conditions=Used&currentMileage=200.000&mileages=0&mileages=200000&bacs=257752&bacs=198565&vin=9BGKC48V0JG376007&configbacs=201194,198558,198565,257752,290996,305824&bac=198565&dealerSearchBy=bac&brand=Chevrolet&customerType=GC" target="_blank" rel="noopener noreferrer">Abrir anúncio</a>
+            </div>
+          </div>
+
+          <div class="profile-row">
+            <div class="profile-tag">Melhor SUV AT moderno e barato (15 a 60 min)</div>
+            <div>
+              <div class="profile-car">Peugeot 2008 1.6 Allure Pack AT Aisin 6M (2021 a 2022)</div>
+              <div class="profile-why">Três excelentes unidades nos arredores: 2021/2022 com só 46.598 km na Comeri VW Peruíbe (R$ 67.890), 2021/2022 no Guarujá (R$ 63.890) ou 2020/2021 na Sinal Saúde chegada da Imigrantes por R$ 59.990.</div>
+            </div>
+            <div class="profile-price-col">
+              <span class="profile-price">R$ 59.990 - 67.890</span>
+              <a class="btn btn-ghost" href="https://www.grupocomeri.com.br/estoque/seminovos/2008-16-16v-flex-allure-pack-4p-automatico-8594731" target="_blank" rel="noopener noreferrer">Abrir anúncio</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RANKING INTERATIVO -->
+    <section id="ranking" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Ranking completo: 28 carros reais até R$ 68.000</h2>
+          <p class="section-desc">
+            Todos os veículos abaixo estavam anunciados hoje em Santos, São Vicente, Guarujá, Praia Grande, Peruíbe, Diadema (ABC) e São Paulo (corredor Imigrantes/Anchieta). Filtre por região, câmbio, carroceria ou compare até 3 carros lado a lado.
+          </p>
+        </div>
+
+        <div class="filter-panel" role="region" aria-label="Filtros da lista de carros">
+          <div class="filter-row">
+            <div class="field">
+              <label for="searchInput">Buscar modelo, cidade ou loja</label>
+              <input type="search" id="searchInput" placeholder="Ex: Sentra, HB20, Guarujá, Sinal...">
+            </div>
+
+            <div class="field">
+              <label for="regionFilter">Região / Distância</label>
+              <select id="regionFilter">
+                <option value="all">Todas (Santos + arredores)</option>
+                <option value="santos">Só Santos (0 min)</option>
+                <option value="baixada">Baixada Santista (10 a 60 min)</option>
+                <option value="abc_sp">ABC e SP Sul (40 a 65 min)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="gearFilter">Câmbio</label>
+              <select id="gearFilter">
+                <option value="all">Todos os câmbios</option>
+                <option value="auto">Automático / CVT</option>
+                <option value="manual">Manual</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="bodyFilter">Carroceria</label>
+              <select id="bodyFilter">
+                <option value="all">Todas as carrocerias</option>
+                <option value="Hatch">Hatch</option>
+                <option value="Sedã">Sedã</option>
+                <option value="SUV">SUV / Crossover</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="sortSelect">Ordenar por</label>
+              <select id="sortSelect">
+                <option value="rank">Melhor custo-benefício</option>
+                <option value="price_asc">Menor preço</option>
+                <option value="km_asc">Menor quilometragem</option>
+                <option value="year_desc">Ano mais novo</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="priceRange">Teto: <span id="priceRangeLabel" style="font-family: var(--font-mono);">R$ 68.000</span></label>
+              <input type="range" id="priceRange" min="55000" max="68000" step="1000" value="68000">
+            </div>
+          </div>
+
+          <div class="filter-meta">
+            <div>Mostrando <strong id="visibleCount">28</strong> de <strong>28</strong> veículos verificados</div>
+            <div class="quick-pills" role="group" aria-label="Atalhos de filtro">
+              <button type="button" class="quick-btn is-active" data-quick="all">Todos</button>
+              <button type="button" class="quick-btn" data-quick="concessionaria">Só concessionárias oficiais</button>
+              <button type="button" class="quick-btn" data-quick="corrente">Só corrente de comando</button>
+              <button type="button" class="quick-btn" data-quick="lowkm">Até 65.000 km</button>
+              <button type="button" class="quick-btn" id="resetFiltersBtn">Limpar filtros</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="carGrid" class="car-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- RADAR OLX, MERCADO LIVRE E WEBMOTORS -->
+    <section id="radar-olx" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Radar OLX, Mercado Livre e Webmotors em Santos</h2>
+          <p class="section-desc">
+            A OLX e a Webmotors bloqueiam coleta automatizada direta, então auditamos 100% dos pátios oficiais e multimarcas de Santos ao vivo e reunimos abaixo os achados indexados de particulares/lojas mais os links já filtrados para Santos até R$ 68 mil.
+          </p>
+        </div>
+
+        <div class="radar-grid">
+          <div class="radar-list">
+            <div class="radar-item">
+              <div>
+                <h3>Hyundai HB20S 1.0 Vision Flex 2022 (58.331 km)</h3>
+                <p>Bairro Macuco, Santos. Sedã econômico, corrente de comando, boa quilometragem para 2022 e R$ 4.010 abaixo do teto.</p>
+              </div>
+              <div class="radar-price">
+                R$ 63.990
+                <span class="radar-source">Mercado Livre Santos</span>
+              </div>
+            </div>
+
+            <div class="radar-item">
+              <div>
+                <h3>Hyundai HB20 1.0 Sense Flex Manual 2021</h3>
+                <p>Bairro Vila Mathias, Santos. Boa opção abaixo de R$ 60 mil para negociar pagamento à vista e checar laudo cautelar.</p>
+              </div>
+              <div class="radar-price">
+                R$ 59.900
+                <span class="radar-source">OLX Santos</span>
+              </div>
+            </div>
+
+            <div class="radar-item">
+              <div>
+                <h3>Toyota Etios XLS 1.5 Flex 16V Manual 2016</h3>
+                <p>Santos. Versão topo XLS com motor 1.5 Toyota de corrente de comando: mecânica virtualmente indestrutível e sobra até R$ 17 mil no caixa.</p>
+              </div>
+              <div class="radar-price">
+                R$ 50.000 - 51.000
+                <span class="radar-source">OLX Santos</span>
+              </div>
+            </div>
+
+            <div class="radar-item">
+              <div>
+                <h3>Toyota Etios X 1.3 Flex 16V Manual 2017 (~158.000 km)</h3>
+                <p>Santos. Quilometragem mais alta, mas confiabilidade Toyota com manutenção barata se o histórico de revisões estiver redondo.</p>
+              </div>
+              <div class="radar-price">
+                R$ 50.900
+                <span class="radar-source">OLX Santos</span>
+              </div>
+            </div>
+
+            <div class="radar-item">
+              <div>
+                <h3>Chevrolet Onix 1.0 LT Manual 2023</h3>
+                <p>Anunciado também na OLX Santos pelo mesmo valor da concessionária Absoluta Chevrolet Santos (R$ 57.990, 83.608 km). Negocie direto na concessionária pela garantia.</p>
+              </div>
+              <div class="radar-price">
+                R$ 57.990
+                <span class="radar-source">OLX + Absoluta Santos</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="portal-box">
+            <h3>Buscas prontas em 1 clique</h3>
+            <p>
+              Abra os portais já filtrados para Santos e Baixada Santista. Na OLX, priorize particulares com manual carimbado e nunca envie Pix antecipado.
+            </p>
+            <div class="portal-links">
+              <a class="portal-link" href="https://www.olx.com.br/autos-e-pecas/carros-vans-e-utilitarios/estado-sp/baixada-santista-e-litoral-sul?pe=68000&ps=45000" target="_blank" rel="noopener noreferrer">
+                <span>OLX Baixada Santista (R$ 45k a R$ 68k)</span>
+                <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+              </a>
+              <a class="portal-link" href="https://www.olx.com.br/autos-e-pecas/carros-vans-e-utilitarios/estado-sp/sao-paulo-e-regiao/grande-abc?pe=68000&ps=45000" target="_blank" rel="noopener noreferrer">
+                <span>OLX Grande ABC (R$ 45k a R$ 68k)</span>
+                <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+              </a>
+              <a class="portal-link" href="https://www.gruposinal.com.br/veiculos?filter[new]=false&order[price]=asc&filter[transmission]=automatico%2Ccvt" target="_blank" rel="noopener noreferrer">
+                <span>Grupo Sinal ABC/SP (Automáticos e CVT)</span>
+                <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+              </a>
+              <a class="portal-link" href="https://viladoscarros.com.br/listing-result?orders=price_asc" target="_blank" rel="noopener noreferrer">
+                <span>Vila dos Carros (Santos + Praia Grande)</span>
+                <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+              </a>
+              <a class="portal-link" href="https://www.grupocomeri.com.br/estoque/seminovos?priceMin=40000&priceMax=68000" target="_blank" rel="noopener noreferrer">
+                <span>Grupo Comeri (Todo o Litoral SP)</span>
+                <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+              </a>
+              <a class="portal-link" href="https://www.webmotors.com.br/carros/sp-santos/ate-68000" target="_blank" rel="noopener noreferrer">
+                <span>Webmotors Santos e Região (até R$ 68k)</span>
+                <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CILADAS REAIS VISTAS HOJE EM SANTOS -->
+    <section id="evitar" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Ciladas reais vistas hoje nos pátios de Santos</h2>
+          <p class="section-desc">
+            Estes carros apareceram na nossa varredura abaixo de R$ 68.000 em Santos hoje. Todos foram barrados do top 18 por risco mecânico alto ou custo de manutenção desproporcional.
+          </p>
+        </div>
+
+        <div class="avoid-grid">
+          <article class="avoid-item">
+            <div class="avoid-head">
+              <h3>Ford Focus 2.0 e Fiesta 1.6 PowerShift (2015/2016)</h3>
+              <span class="avoid-price">R$ 49.890 a R$ 59.890</span>
+            </div>
+            <p>Vistos em pátios de Santos hoje. O câmbio automatizado PowerShift tem histórico crônico de falhas de embreagem dupla a seco e módulo TCM, com reparos que passam facilmente de R$ 10 mil e revenda muito travada.</p>
+          </article>
+
+          <article class="avoid-item">
+            <div class="avoid-head">
+              <h3>VW Fox / Up I-Motion e Fiat Punto / Idea Dualogic</h3>
+              <span class="avoid-price">R$ 41.994 a R$ 52.890</span>
+            </div>
+            <p>Múltiplos anúncios na Vila dos Carros, Prestes e 313 Multimarcas. Câmbios automatizados de embreagem simples dão trancos, sofrem no trânsito urbano de Santos e o robô atuador custa caro para reparar.</p>
+          </article>
+
+          <article class="avoid-item">
+            <div class="avoid-head">
+              <h3>Audi Q3 2.0 TFSI 2014 e Mercedes C230 2002</h3>
+              <span class="avoid-price">R$ 62.999 a R$ 66.666</span>
+            </div>
+            <p>Anunciados hoje na Comeri e na Vila dos Carros. A compra cabe nos R$ 68 mil, mas a manutenção continua sendo de importado premium (câmbio S-Tronic, bomba de alta pressão, suspensão e seguro elevado).</p>
+          </article>
+
+          <article class="avoid-item">
+            <div class="avoid-head">
+              <h3>Jeep Renegade 1.8 AT 2016 e Onix 2020+ sem histórico</h3>
+              <span class="avoid-price">R$ 57.990 a R$ 67.900</span>
+            </div>
+            <p>O Renegade 1.8 bebe muito na cidade (~5,5 km/l no etanol) e exige atenção imediata ao trocador de calor do câmbio. Já o Onix/Tracker 2020+ (correia banhada a óleo) só vale a pena com notas de óleo Dexos1 em dia.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST SANTOS -->
+    <section id="checklist" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Checklist de compra para quem mora em Santos</h2>
+          <p class="section-desc">
+            Marque os itens no celular quando for visitar as lojas na Washington Luís, Senador Feijó, Conselheiro Nébias ou Affonso Penna. Seu progresso fica salvo neste navegador.
+          </p>
+        </div>
+
+        <div class="checklist-grid" id="checklistContainer">
+          <label class="check-card">
+            <input type="checkbox" data-check-id="maresia">
+            <div>
+              <strong>1. Subir no elevador contra maresia</strong>
+              <span>Em Santos, ferrugem ataca primeiro escapamento, agregado dianteiro, longarinas, calhas do porta-malas e base das portas. Recuse carros com pintura emborrachada fresca escondendo corrosão.</span>
+            </div>
+          </label>
+
+          <label class="check-card">
+            <input type="checkbox" data-check-id="cautelar">
+            <div>
+              <strong>2. Laudo cautelar 100% aprovado (sem restrições)</strong>
+              <span>Exija laudo de empresa independente (Super Visão, Dekra ou Terceira Visão) comprovando ausência de leilão, sinistro estrutural, enchente ou adulteração de odômetro.</span>
+            </div>
+          </label>
+
+          <label class="check-card">
+            <input type="checkbox" data-check-id="cambio">
+            <div>
+              <strong>3. Checagem de fluido do câmbio e óleo correto</strong>
+              <span>Em automáticos/CVT acima de 60 mil km, planeje a troca do fluido. Em Onix 2020+ ou Ka 1.5 Dragon, só compre com comprovação do óleo homologado (correia banhada a óleo).</span>
+            </div>
+          </label>
+
+          <label class="check-card">
+            <input type="checkbox" data-check-id="teste">
+            <div>
+              <strong>4. Teste em piso irregular + subida e ar-condicionado</strong>
+              <span>Teste o carro com ar no máximo no calor de Santos, rode em rua de paralelepípedo ou valetas para ouvir buchas/amortecedores e teste retomada forte pensando na subida da Imigrantes.</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Levantamento real feito em 05/12/2026 nos estoques online de Santos, Baixada Santista, ABC Paulista e SP Sul. Preços e disponibilidade podem mudar a qualquer momento nos pátios.</div>
+      <div>Fontes auditadas: Grupo Comeri, Absoluta Chevrolet, Grupo Sinal, Vila dos Carros (Santos e PG), Boqueirão Veículos, Reauto, 313 Multimarcas, Ponto Com, Auto Esporte SV, OLX e Mercado Livre.</div>
+    </div>
+  </footer>
+
+  <!-- Sticky Compare Tray -->
+  <div class="compare-tray" id="compareTray" role="region" aria-label="Comparador de veículos">
+    <div class="compare-tray-inner">
+      <div class="compare-chips" id="compareChips"></div>
+      <div style="display:flex; gap:0.6rem;">
+        <button type="button" class="btn btn-primary" id="openCompareModalBtn">Comparar selecionados</button>
+        <button type="button" class="btn btn-ghost" id="clearCompareBtn" style="color:#fff; border-color:rgba(255,255,255,0.35);">Limpar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="compareModalTitle">Comparação lado a lado</h2>
+        <button type="button" class="btn btn-ghost" id="closeCompareModalBtn">Fechar</button>
+      </div>
+      <div id="compareTableWrap"></div>
+    </div>
+  </div>
+
+  <script>
+    const BUDGET_CAP = 68000;
+
+    const CARS = [
+      {
+        rank: 1,
+        isPick: true,
+        region: "santos",
+        distance: "Em Santos",
+        brand: "Hyundai",
+        model: "HB20 1.6 Comfort Plus Automático",
+        year: "2018/2019",
+        yearNum: 2019,
+        price: 67890,
+        km: 15007,
+        gear: "Automático 6M",
+        gearType: "auto",
+        body: "Hatch",
+        color: "Cinza",
+        engine: "1.6 16V Gamma (128 cv)",
+        hasChain: true,
+        dealerType: "concessionaria",
+        dealer: "Comeri Nissan Santos",
+        address: "Av. Washington Luís, 105 - Vila Mathias, Santos",
+        score: "9.7/10",
+        badge: "Escolha #1 geral",
+        pro: "Apenas 15.007 km em concessionária oficial dentro de Santos. Motor 1.6 com corrente de comando e câmbio automático de 6 marchas super confiável, ágil na cidade e forte na subida da Imigrantes.",
+        warn: "Por ter rodado muito pouco, confirme se as revisões foram feitas por tempo (anualmente) e confira data dos pneus e desgaste de pedais no pátio.",
+        url: "https://www.grupocomeri.com.br/estoque/seminovos/hb20-16-comfort-plus-16v-flex-4p-automatico-7745090",
+        img: "https://s3.amazonaws.com/adset.images/3cb8f09e-c2a9-40d5-bf24-ac1708898d7520261203175019.jpeg"
+      },
+      {
+        rank: 2,
+        region: "abc_sp",
+        distance: "SP Sul (55 min Imigrantes)",
+        brand: "Nissan",
+        model: "Sentra 2.0 S Flex CVT Automático",
+        year: "2018/2019",
+        yearNum: 2019,
+        price: 67990,
+        km: 85250,
+        gear: "CVT Automático",
+        gearType: "auto",
+        body: "Sedã",
+        color: "Consultar",
+        engine: "2.0 16V MR20DE (140 cv)",
+        hasChain: true,
+        dealerType: "concessionaria",
+        dealer: "Grupo Sinal Indianópolis",
+        address: "Av. Moreira Guimarães, 367 - Indianópolis, São Paulo",
+        score: "9.6/10",
+        badge: "Melhor achado arredores",
+        pro: "Sedã médio japonês de verdade (porte de Corolla, 503L de mala, bancos Zero Gravity, motor 2.0 corrente de comando e CVT), 5 anos mais novo que o Corolla de Santos e rodando longe da maresia.",
+        warn: "Fica na saída da Imigrantes em SP (~55 min). Programe troca preventiva do fluido CVT NS-3 se ainda não foi feita e verifique medidas da sua garagem (4,63 m).",
+        url: "https://www.gruposinal.com.br/veiculos/detalhes/nissan-sentra-20-s-16vstart-7fa670d",
+        img: "https://dsae.s3.amazonaws.com/12502665001235/Fotos/QPF-8309_12.jpg"
+      },
+      {
+        rank: 3,
+        region: "abc_sp",
+        distance: "SP Sul (55 min Imigrantes)",
+        brand: "Hyundai",
+        model: "HB20 1.6 16V Vision Automático",
+        year: "2020/2021",
+        yearNum: 2021,
+        price: 67990,
+        km: 78870,
+        gear: "Automático 6M",
+        gearType: "auto",
+        body: "Hatch",
+        color: "Consultar",
+        engine: "1.6 16V Gamma (130 cv)",
+        hasChain: true,
+        dealerType: "concessionaria",
+        dealer: "Grupo Sinal Indianópolis",
+        address: "Av. Rubem Berta, 1.120 - Indianópolis, São Paulo",
+        score: "9.5/10",
+        badge: "Melhor hatch AT geração nova",
+        pro: "Já é a geração nova com controle de estabilidade (ESP) e assistente em rampa, mantendo o motor 1.6 16V de corrente de comando + câmbio automático 6M. Carro de SP sem maresia na saída da Imigrantes.",
+        warn: "Agende visita antes de subir a serra para confirmar disponibilidade no pátio da Rubem Berta e exija laudo cautelar completo.",
+        url: "https://www.gruposinal.com.br/veiculos/detalhes/hyundai-hb20-16-16v-vision-4fe8a12",
+        img: "https://dsae.s3.amazonaws.com/00434116001968/Fotos/CCU-3D36_07.jpg"
+      },
+      {
+        rank: 4,
+        region: "baixada",
+        distance: "Guarujá (15 min balsa)",
+        brand: "Chevrolet",
+        model: "Onix 1.4 MPFI Activ Automático",
+        year: "2018/2018",
+        yearNum: 2018,
+        price: 67990,
+        km: 49666,
+        gear: "Automático 6M",
+        gearType: "auto",
+        body: "Hatch",
+        color: "Branco",
+        engine: "1.4 8V SPE/4 (106 cv)",
+        hasChain: false,
+        dealerType: "concessionaria",
+        dealer: "Absoluta Chevrolet Guarujá",
+        address: "Av. Santos Dumont, 951 - Vila Santo Antônio, Guarujá",
+        score: "9.4/10",
+        badge: "Onix AT baixa KM sem risco óleo",
+        pro: "Apenas 49.666 km na concessionária Chevrolet logo após a balsa. Motor 1.4 de correia SECA (sem correia banhada a óleo) + câmbio AT6 + visual Activ mais alto para valetas.",
+        warn: "Aos 50-60 mil km vale programar a troca preventiva do fluido do câmbio GF6 e inspecionar sinais de maresia no assoalho.",
+        url: "https://www.absolutachevroletsantos.com.br/seminovos/vdp#?dealershipview=true&filterconfigkey=VsrBRAdminConfigT3_BAC&conditions=Used&currentMileage=200.000&mileages=0&mileages=200000&bacs=257752&bacs=198565&vin=9BGKC48V0JG376007&configbacs=201194,198558,198565,257752,290996,305824&bac=198565&dealerSearchBy=bac&brand=Chevrolet&customerType=GC",
+        img: "https://vini.gm.com/realimages/GVIP9BGKC48V0JG376007/b58c91b.jpeg"
+      },
+      {
+        rank: 5,
+        region: "santos",
+        distance: "Em Santos",
+        brand: "Ford",
+        model: "Ka 1.5 Ti-VCT SE Plus Automático",
+        year: "2020/2020",
+        yearNum: 2020,
+        price: 58990,
+        km: 30162,
+        gear: "Automático 6M",
+        gearType: "auto",
+        body: "Hatch",
+        color: "Cinza",
+        engine: "1.5 12V Dragon (136 cv)",
+        hasChain: false,
+        dealerType: "concessionaria",
+        dealer: "Absoluta Chevrolet Santos",
+        address: "Av. Senador Feijó, 343 - Vila Mathias, Santos",
+        score: "9.3/10",
+        badge: "Melhor AT barato",
+        pro: "R$ 9.010 abaixo do teto, apenas 30.162 km na concessionária oficial em Santos. Usa câmbio automático convencional 6F15 de 6 marchas (NÃO é PowerShift) e anda muito forte com 136 cv.",
+        warn: "Motor 1.5 Dragon usa correia dentada banhada a óleo: exija histórico de óleo 5W-20 homologado Ford ou use parte dos R$ 9 mil de economia para troca preventiva.",
+        url: "https://www.absolutachevroletsantos.com.br/seminovos/vdp#?dealershipview=true&filterconfigkey=VsrBRAdminConfigT3_BAC&conditions=Used&currentMileage=200.000&mileages=0&mileages=200000&bacs=201194&vin=9BFZH55S7L8486759&configbacs=201194,198558,198565,257752,290996,305824&bac=201194&dealerSearchBy=bac&brand=Ford&customerType=GC",
+        img: "https://vini.gm.com/realimages/GVIP9BFZH55S7L8486759/11f8092.jpeg"
+      },
+      {
+        rank: 6,
+        region: "baixada",
+        distance: "Peruíbe (~1h - Rede Comeri)",
+        brand: "Peugeot",
+        model: "2008 1.6 Allure Pack Automático (Aisin 6M)",
+        year: "2021/2022",
+        yearNum: 2022,
+        price: 67890,
+        km: 46598,
+        gear: "Automático 6M",
+        gearType: "auto",
+        body: "SUV",
+        color: "Preto",
+        engine: "1.6 16V EC5 (118 cv)",
+        hasChain: false,
+        dealerType: "concessionaria",
+        dealer: "Comeri Volkswagen Peruíbe",
+        address: "Av. João Abel, 273 - Jardim Icaraíba, Peruíbe",
+        score: "9.2/10",
+        badge: "Melhor SUV AT baixa KM",
+        pro: "Ano 2021/2022 com apenas 46.598 km, câmbio automático japonês Aisin de 6 marchas (nada a ver com o antigo AL4) e motor 1.6 EC5 de manutenção conhecida, dentro da mesma rede Comeri de Santos.",
+        warn: "Consulte na Comeri Santos se trazem o carro para avaliação local ou programe visita a Peruíbe. Trocar correia dentada seca aos 60-70 mil km.",
+        url: "https://www.grupocomeri.com.br/estoque/seminovos/2008-16-16v-flex-allure-pack-4p-automatico-8594731",
+        img: "https://s3.amazonaws.com/adset.images/a5b9a06f-0678-4b4c-85c8-102cfb6d93e820261125173837.png"
+      },
+      {
+        rank: 7,
+        region: "baixada",
+        distance: "Guarujá (15 min balsa)",
+        brand: "Nissan",
+        model: "Versa 1.6 16V SL Xtronic CVT",
+        year: "2019/2019",
+        yearNum: 2019,
+        price: 66890,
+        km: 64423,
+        gear: "CVT Automático",
+        gearType: "auto",
+        body: "Sedã",
+        color: "Prata",
+        engine: "1.6 16V HR16DE (111 cv)",
+        hasChain: true,
+        dealerType: "concessionaria",
+        dealer: "Comeri Nissan Guarujá",
+        address: "Av. Adhemar de Barros, 1501 - Vila Santa Rosa, Guarujá",
+        score: "9.2/10",
+        badge: "Melhor sedã compacto CVT",
+        pro: "Topo de linha SL (couro, ar digital, chave presencial, multimídia), motor japonês de corrente de comando, câmbio CVT suave e espaço traseiro de sedã médio com 460L de mala.",
+        warn: "Programe troca preventiva do fluido CVT aos 60-80 mil km e inspecione a parte inferior contra maresia.",
+        url: "https://www.grupocomeri.com.br/estoque/seminovos/versa-16-16v-flexstart-sl-4p-xtronic-8735229",
+        img: "https://s3.amazonaws.com/adset.images/6835665e-3680-40eb-a619-f244fc6bceb520261119134243.jpeg"
+      },
+      {
+        rank: 8,
+        region: "santos",
+        distance: "Em Santos",
+        brand: "Hyundai",
+        model: "HB20 1.0 12V Sense Manual",
+        year: "2023/2024",
+        yearNum: 2024,
+        price: 62890,
+        km: 42360,
+        gear: "Manual 5M",
+        gearType: "manual",
+        body: "Hatch",
+        color: "Branco",
+        engine: "1.0 12V Kappa (80 cv)",
+        hasChain: true,
+        dealerType: "concessionaria",
+        dealer: "Comeri Volkswagen Santos",
+        address: "Av. Washington Luís, 105 - Vila Mathias, Santos",
+        score: "9.2/10",
+        badge: "Melhor 2024 custo-benefício",
+        pro: "Seminovo 2023/2024 com 42 mil km, 6 airbags, controle de estabilidade, motor Kappa de corrente de comando (manutenção barata) e R$ 5.110 de folga no orçamento.",
+        warn: "Motor 1.0 aspirado pede reduções na subida da serra com carro cheio; acabamento interno simples na versão Sense.",
+        url: "https://www.grupocomeri.com.br/estoque/seminovos/hb20-10-12v-flex-sense-manual-8779859",
+        img: "https://s3.amazonaws.com/adset.images/3e17d298-7e7f-44e1-a619-7ce22e8577a520261127102914.jpeg"
+      },
+      {
+        rank: 9,
+        region: "abc_sp",
+        distance: "SP Sul (48 min Anchieta)",
+        brand: "Peugeot",
+        model: "2008 1.6 Allure Pack Automático (Aisin 6M)",
+        year: "2020/2021",
+        yearNum: 2021,
+        price: 59990,
+        km: 76971,
+        gear: "Automático 6M",
+        gearType: "auto",
+        body: "SUV",
+        color: "Consultar",
+        engine: "1.6 16V EC5 (118 cv)",
+        hasChain: false,
+        dealerType: "concessionaria",
+        dealer: "Grupo Sinal Saúde",
+        address: "Av. Tancredo Neves, 1.401 - Saúde, São Paulo",
+        score: "9.1/10",
+        badge: "SUV AT mais barato",
+        pro: "R$ 8.010 abaixo do teto! SUV/crossover 2021 com câmbio Aisin de 6 marchas por R$ 59.990 bem na chegada da Anchieta/Imigrantes em SP (R$ 5 mil mais barato que unidade similar em Santos).",
+        warn: "Com 76 mil km, verifique se a correia dentada convencional seca já foi substituída (preventiva de baixo custo).",
+        url: "https://www.gruposinal.com.br/veiculos/detalhes/peugeot-2008-16-16v-allure-pack-1fa4f73",
+        img: "https://dsae.s3.amazonaws.com/18320255000520/Fotos/RGD-3E99_05.jpg"
+      },
+      {
+        rank: 10,
+        region: "santos",
+        distance: "Em Santos",
+        brand: "Chevrolet",
+        model: "Onix Plus 1.0 Turbo LT Manual",
+        year: "2022/2022",
+        yearNum: 2022,
+        price: 65990,
+        km: 47633,
+        gear: "Manual 6M",
+        gearType: "manual",
+        body: "Sedã",
+        color: "Azul",
+        engine: "1.0 Turbo 12V (116 cv)",
+        hasChain: false,
+        dealerType: "concessionaria",
+        dealer: "Absoluta Chevrolet Santos",
+        address: "Av. Senador Feijó, 343 - Vila Mathias, Santos",
+        score: "9.0/10",
+        badge: "Melhor turbo e segurança",
+        pro: "116 cv turbo com 6 marchas (sobe a serra com facilidade e faz mais de 15 km/l na estrada), 6 airbags, 5 estrelas no Latin NCAP, 469L de porta-malas e 47 mil km na concessionária Chevrolet.",
+        warn: "Ponto crítico: correia dentada banhada a óleo. Só feche se a Absoluta comprovar todas as trocas com óleo Dexos1 e fizer inspeção visual da correia antes da entrega.",
+        url: "https://www.absolutachevroletsantos.com.br/seminovos/vdp#?dealershipview=true&filterconfigkey=VsrBRAdminConfigT3_BAC&conditions=Used&currentMileage=200.000&mileages=0&mileages=200000&bacs=201194&vin=9BGEB69H0NG202766&configbacs=201194,198558,198565,257752,290996,305824&bac=201194&dealerSearchBy=bac&brand=Chevrolet&customerType=GC",
+        img: "https://vini.gm.com/realimages/GVIP9BGEB69H0NG202766/97bc5bf.jpeg"
+      },
+      {
+        rank: 11,
+        region: "baixada",
+        distance: "Guarujá (15 min balsa)",
+        brand: "Peugeot",
+        model: "2008 1.6 Allure Pack Automático (Aisin 6M)",
+        year: "2021/2022",
+        yearNum: 2022,
+        price: 63890,
+        km: 78297,
+        gear: "Automático 6M",
+        gearType: "auto",
+        body: "SUV",
+        color: "Preto",
+        engine: "1.6 16V EC5 (118 cv)",
+        hasChain: false,
+        dealerType: "concessionaria",
+        dealer: "Comeri Motors Guarujá",
+        address: "Av. Adhemar de Barros, 2184 - Jardim Santa Maria, Guarujá",
+        score: "9.0/10",
+        badge: "SUV 2022 AT pertinho",
+        pro: "Versão 2021/2022 com câmbio Aisin 6M por R$ 63.890 (sobram R$ 4.110) a 15 minutos via balsa em concessionária do Grupo Comeri.",
+        warn: "Checar troca preventiva da correia dentada seca aos 70-80 mil km e inspeção de maresia.",
+        url: "https://www.grupocomeri.com.br/estoque/seminovos/2008-16-16v-flex-allure-pack-4p-automatico-8779516",
+        img: "https://s3.amazonaws.com/adset.images/176c57a8-67bc-4104-a7de-e34f02f674d020261202092520.png"
+      },
+      {
+        rank: 12,
+        region: "santos",
+        distance: "Em Santos",
+        brand: "Nissan",
+        model: "Versa 1.6 16V SL Manual",
+        year: "2018/2019",
+        yearNum: 2019,
+        price: 66890,
+        km: 70578,
+        gear: "Manual 5M",
+        gearType: "manual",
+        body: "Sedã",
+        color: "Preto",
+        engine: "1.6 16V HR16DE (111 cv)",
+        hasChain: true,
+        dealerType: "concessionaria",
+        dealer: "Comeri Nissan Santos",
+        address: "Av. Washington Luís, 105 - Vila Mathias, Santos",
+        score: "9.0/10",
+        badge: "Sedã japonês em Santos",
+        pro: "Vendido na própria concessionária Nissan de Santos. Mesmo pacote topo SL com bancos em couro, ar digital, corrente de comando, consumo excelente e zero dor de cabeça mecânica.",
+        warn: "Pelo mesmo preço existe o irmão CVT na Comeri Guarujá; escolha este se você prefere câmbio manual pela manutenção ainda mais barata.",
+        url: "https://www.grupocomeri.com.br/estoque/seminovos/versa-16-16v-flexstart-sl-4p-manual-8545784",
+        img: "https://s3.amazonaws.com/adset.images/d428fdb9-5594-48c7-917e-aaf95f18a48f20261130164106.jpeg"
+      },
+      {
+        rank: 13,
+        region: "baixada",
+        distance: "Praia Grande (20 min)",
+        brand: "Nissan",
+        model: "Versa 1.6 16V SV CVT Automático",
+        year: "2019/2020",
+        yearNum: 2020,
+        price: 67997,
+        km: 80000,
+        gear: "CVT Automático",
+        gearType: "auto",
+        body: "Sedã",
+        color: "Prata",
+        engine: "1.6 16V HR16DE (111 cv)",
+        hasChain: true,
+        dealerType: "multimarcas",
+        dealer: "Edificar Veículos (Vila dos Carros PG)",
+        address: "Av. Pres. Kennedy, 3113 - Aviação, Praia Grande",
+        score: "8.9/10",
+        badge: "Versa CVT 2020 na PG",
+        pro: "Ano 2020 com câmbio CVT, motor 1.6 corrente de comando, amplo espaço traseiro e loja com perícia cautelar aprovada a 20 minutos de Santos.",
+        warn: "Versão SV tem menos itens que a SL do Guarujá (e custa R$ 1.100 a mais, porém é 1 ano mais nova). Validar fluido CVT aos 80 mil km.",
+        url: "https://viladoscarros.com.br/veiculo/2890/nissan-versa-16-16vstart-sv-2334565",
+        img: "https://viladoscarros.com.br/uploads/listing_featured_photos_thumbs/thumb_listing_2890_CCC-0068_01.webp"
+      },
+      {
+        rank: 14,
+        region: "abc_sp",
+        distance: "SP (65 min)",
+        brand: "Chevrolet",
+        model: "Tracker 1.4 16V Turbo LT Automático",
+        year: "2018/2018",
+        yearNum: 2018,
+        price: 67990,
+        km: 107000,
+        gear: "Automático 6M",
+        gearType: "auto",
+        body: "SUV",
+        color: "Consultar",
+        engine: "1.4 16V Turbo Ecotec (153 cv)",
+        hasChain: true,
+        dealerType: "concessionaria",
+        dealer: "Grupo Sinal Butantã",
+        address: "Av. Corifeu de Azevedo Marques, 950 - Butantã, São Paulo",
+        score: "8.9/10",
+        badge: "SUV 1.4 Turbo corrente",
+        pro: "Motor 1.4 Turbo Ecotec de 153 cv (o mesmo do Cruze) usa CORRENTE DE COMANDO, sem correia banhada a óleo! Anda muito forte na serra e vem com câmbio automático de 6 marchas.",
+        warn: "Aos 107 mil km, verifique histórico de troca de óleo do câmbio GF6, bicos de injeção direta e estado dos amortecedores.",
+        url: "https://www.gruposinal.com.br/veiculos/detalhes/chevrolet-tracker-14-16v-turbo-lt-6f53c0a",
+        img: "https://dsae.s3.amazonaws.com/00434116002506/Fotos/EIM-9J29_01.jpg"
+      },
+      {
+        rank: 15,
+        region: "santos",
+        distance: "Em Santos",
+        brand: "Nissan",
+        model: "March 1.6 16V SL CVT Automático",
+        year: "2016/2017",
+        yearNum: 2017,
+        price: 64900,
+        km: 74862,
+        gear: "CVT Automático",
+        gearType: "auto",
+        body: "Hatch",
+        color: "Consultar",
+        engine: "1.6 16V HR16DE (111 cv)",
+        hasChain: true,
+        dealerType: "multimarcas",
+        dealer: "Reauto Veículos Santos",
+        address: "Av. Affonso Penna, 58 - Boqueirão, Santos",
+        score: "8.9/10",
+        badge: "Rei das vagas de Santos",
+        pro: "Compacto por fora (estaciona em qualquer garagem da praia), muito esperto com motor 1.6 de 111 cv + corrente de comando, versão topo SL com ar digital e câmera de ré, câmbio CVT.",
+        warn: "Porta-malas reduzido (265L) e acabamento interno simples. Verifique histórico de fluido CVT e faça laudo cautelar completo.",
+        url: "https://www.reautoveiculos.com.br/carros/nissan/march-sl-1-6-16v-flexstart-5p-aut/2017/38064/",
+        img: "https://resized-images.autoconf.com.br/951x720/filters:format(webp)/veiculos/fotos/38064/8d88150c-bc26-498b-bc70-12f482b48f25.jpg"
+      },
+      {
+        rank: 16,
+        region: "abc_sp",
+        distance: "Diadema ABC (40 min Imigrantes)",
+        brand: "Hyundai",
+        model: "HB20 1.0 TGDI Evolution Turbo",
+        year: "2020/2021",
+        yearNum: 2021,
+        price: 59990,
+        km: 96148,
+        gear: "Manual 6M",
+        gearType: "manual",
+        body: "Hatch",
+        color: "Consultar",
+        engine: "1.0 12V Turbo GDI (120 cv)",
+        hasChain: true,
+        dealerType: "concessionaria",
+        dealer: "Grupo Sinal Diadema",
+        address: "Av. Fábio Eduardo Ramos Esquivel, 999 - Diadema, SP",
+        score: "8.9/10",
+        badge: "Turbo corrente abaixo de 60k",
+        pro: "Apenas 40 minutos de Santos subindo a Imigrantes! Motor 1.0 Turbo de 120 cv e 17,5 kgfm com CORRENTE DE COMANDO (sem correia banhada), ESP, multimídia 8 pol e R$ 8.010 abaixo do teto.",
+        warn: "Confirmar histórico de velas de irídio, bicos de injeção direta e revisões em dia pela quilometragem (96 mil km).",
+        url: "https://www.gruposinal.com.br/veiculos/detalhes/hyundai-hb20-10-tgdi-evolution-359e843",
+        img: "https://dsae.s3.amazonaws.com/13350763000538/Fotos/RCZ-0E58_05.jpg"
+      },
+      {
+        rank: 17,
+        region: "abc_sp",
+        distance: "SP (55 min Anchieta)",
+        brand: "Peugeot",
+        model: "208 1.6 Griffe Automático (Teto Panorâmico)",
+        year: "2018/2019",
+        yearNum: 2019,
+        price: 59990,
+        km: 79843,
+        gear: "Automático 6M",
+        gearType: "auto",
+        body: "Hatch",
+        color: "Consultar",
+        engine: "1.6 16V EC5 (118 cv)",
+        hasChain: false,
+        dealerType: "concessionaria",
+        dealer: "Grupo Sinal Regente Feijó",
+        address: "Av. Regente Feijó, 1234 - Vila Regente Feijó, São Paulo",
+        score: "8.9/10",
+        badge: "Hatch AT topo com teto vidro",
+        pro: "Por R$ 59.990 entrega teto panorâmico de vidro, ar digital dual-zone, 4 airbags, câmera de ré, motor 1.6 confiável e câmbio automático Aisin de 6 marchas (sobram R$ 8.010).",
+        warn: "Conferir troca de correia dentada seca aos 70-80 mil km e incluir cobertura de teto/vidros no seguro.",
+        url: "https://www.gruposinal.com.br/veiculos/detalhes/peugeot-208-16-griffe-16v-ea2dec3",
+        img: "https://dsae.s3.amazonaws.com/13350763000619/Fotos/GIO-9197_01.jpg"
+      },
+      {
+        rank: 18,
+        region: "santos",
+        distance: "Em Santos",
+        brand: "Hyundai",
+        model: "HB20 1.0 12V Evolution Manual",
+        year: "2020/2021",
+        yearNum: 2021,
+        price: 66890,
+        km: 29083,
+        gear: "Manual 5M",
+        gearType: "manual",
+        body: "Hatch",
+        color: "Preto",
+        engine: "1.0 12V Kappa (80 cv)",
+        hasChain: true,
+        dealerType: "concessionaria",
+        dealer: "Comeri Volkswagen Santos",
+        address: "Av. Washington Luís, 105 - Vila Mathias, Santos",
+        score: "8.9/10",
+        badge: "Baixíssima KM equipado",
+        pro: "Apenas 29.083 km rodados dentro de Santos. Versão Evolution já traz rodas de liga, central multimídia de 8 polegadas, painel digital, controle de estabilidade e motor de corrente de comando.",
+        warn: "Custa quase o mesmo que opções 1.6 automáticas; faz sentido se você prioriza quilometragem baixíssima e câmbio manual.",
+        url: "https://www.grupocomeri.com.br/estoque/seminovos/hb20-10-12v-flex-evolution-manual-8753652",
+        img: "https://s3.amazonaws.com/adset.images/b60e15f5-2c76-42a9-a0dd-28f00919d7bc20261124163550.jpeg"
+      },
+      {
+        rank: 19,
+        region: "baixada",
+        distance: "Guarujá (15 min balsa)",
+        brand: "Fiat",
+        model: "Argo 1.0 Firefly Drive Manual",
+        year: "2024/2025",
+        yearNum: 2025,
+        price: 67900,
+        km: 43378,
+        gear: "Manual 5M",
+        gearType: "manual",
+        body: "Hatch",
+        color: "Branco",
+        engine: "1.0 6V Firefly (75 cv)",
+        hasChain: true,
+        dealerType: "concessionaria",
+        dealer: "Comeri Nissan Guarujá",
+        address: "Av. Adhemar de Barros, 1501 - Vila Santa Rosa, Guarujá",
+        score: "8.8/10",
+        badge: "Hatch 2025 quase novo",
+        pro: "Modelo 2024/2025 na versão Drive (multimídia, controles no volante, direção elétrica) com apenas 43 mil km e motor Firefly de corrente de comando.",
+        warn: "1.0 aspirado focado em economia urbana; verifique se era ex-locadora na consulta de histórico.",
+        url: "https://www.grupocomeri.com.br/estoque/seminovos/argo-10-firefly-flex-drive-manual-8383820",
+        img: "https://s3.amazonaws.com/adset.images/ac7ba3da-11dd-44d7-9797-ec09525f047920260924132514.jpeg"
+      },
+      {
+        rank: 20,
+        region: "baixada",
+        distance: "Guarujá (15 min balsa)",
+        brand: "Fiat",
+        model: "Argo 1.0 Firefly Flex Manual",
+        year: "2023/2024",
+        yearNum: 2024,
+        price: 61890,
+        km: 32866,
+        gear: "Manual 5M",
+        gearType: "manual",
+        body: "Hatch",
+        color: "Branco",
+        engine: "1.0 6V Firefly (75 cv)",
+        hasChain: true,
+        dealerType: "concessionaria",
+        dealer: "Comeri Motors Guarujá",
+        address: "Av. Adhemar de Barros, 2184 - Jardim Santa Maria, Guarujá",
+        score: "8.8/10",
+        badge: "2024 com 32k km econômico",
+        pro: "Apenas 32.866 km em um 2023/2024 por R$ 61.890 (sobram R$ 6.110!), motor Firefly de corrente de comando e concessionária do Grupo Comeri.",
+        warn: "Versão de entrada sem multimídia de fábrica (fácil de instalar se quiser); checar histórico de procedência.",
+        url: "https://www.grupocomeri.com.br/estoque/seminovos/argo-10-firefly-flex-manual-8779693",
+        img: "https://s3.amazonaws.com/adset.images/bcffb6b2-5819-4e02-aaee-83389afaa98120261127143148.png"
+      },
+      {
+        rank: 21,
+        region: "santos",
+        distance: "Em Santos",
+        brand: "Honda",
+        model: "City 1.5 DX Flex Manual",
+        year: "2015/2015",
+        yearNum: 2015,
+        price: 62900,
+        km: 67881,
+        gear: "Manual 5M",
+        gearType: "manual",
+        body: "Sedã",
+        color: "Prata",
+        engine: "1.5 16V i-VTEC (116 cv)",
+        hasChain: true,
+        dealerType: "multimarcas",
+        dealer: "Boqueirão Veículos",
+        address: "Av. Conselheiro Nébias, 552 - Boqueirão, Santos",
+        score: "8.8/10",
+        badge: "Confiabilidade Honda",
+        pro: "Motor 1.5 i-VTEC de corrente de comando famoso pela durabilidade extrema, apenas 67.881 km para um 2015, porta-malas gigante de 536L e desvalorização quase zero.",
+        warn: "Versão DX é a de entrada e o carro já tem mais de 10 anos: obrigatório subir no elevador para inspeção rigorosa contra maresia.",
+        url: "https://www.boqueiraoveiculos.com.br/estoque/2z263d8f4a-2dc4-48f5-af43-8947f08fbb41zc7eea58e-205c-46f9-897d-a7f8f27c2ad7",
+        img: "https://images.autocloud.com.br/263d8f4a-2dc4-48f5-af43-8947f08fbb41/Veiculo/0c9f0f4f-a8f3-4d72-83b7-af64b2b4727f.jpg"
+      },
+      {
+        rank: 22,
+        region: "santos",
+        distance: "Em Santos",
+        brand: "Chevrolet",
+        model: "Onix 1.4 MPFI LT Manual",
+        year: "2019/2019",
+        yearNum: 2019,
+        price: 59990,
+        km: 65656,
+        gear: "Manual 6M",
+        gearType: "manual",
+        body: "Hatch",
+        color: "Vermelho",
+        engine: "1.4 8V SPE/4 (106 cv)",
+        hasChain: false,
+        dealerType: "concessionaria",
+        dealer: "Absoluta Chevrolet Santos",
+        address: "Av. Senador Feijó, 343 - Vila Mathias, Santos",
+        score: "8.7/10",
+        badge: "Onix sem correia banhada",
+        pro: "Último ano do motor 1.4 SPE/4 de correia SECA (manutenção barata e zero risco da correia banhada dos modelos 2020+), câmbio de 6 marchas, 65 mil km e R$ 8.010 abaixo do teto em Santos.",
+        warn: "Projeto de segurança da 1a geração (2 airbags, sem ESP); ideal para quem quer manutenção simples e revenda imediata.",
+        url: "https://www.absolutachevroletsantos.com.br/seminovos/vdp#?dealershipview=true&filterconfigkey=VsrBRAdminConfigT3_BAC&conditions=Used&currentMileage=200.000&mileages=0&mileages=200000&bacs=201194&vin=9BGKS48V0KG229725&configbacs=201194,198558,198565,257752,290996,305824&bac=201194&dealerSearchBy=bac&brand=Chevrolet&customerType=GC",
+        img: "https://vini.gm.com/realimages/GVIP9BGKS48V0KG229725/0bb4d16.jpeg"
+      },
+      {
+        rank: 23,
+        region: "santos",
+        distance: "Em Santos",
+        brand: "Volkswagen",
+        model: "Polo 1.6 MSI Flex Manual",
+        year: "2019/2020",
+        yearNum: 2020,
+        price: 63890,
+        km: 105400,
+        gear: "Manual 5M",
+        gearType: "manual",
+        body: "Hatch",
+        color: "Branco",
+        engine: "1.6 16V EA211 (117 cv)",
+        hasChain: false,
+        dealerType: "concessionaria",
+        dealer: "Comeri Volkswagen Santos",
+        address: "Av. Washington Luís, 105 - Vila Mathias, Santos",
+        score: "8.7/10",
+        badge: "Melhor dirigibilidade",
+        pro: "Plataforma MQB com 5 estrelas no Latin NCAP, 4 airbags + ESP, motor 1.6 16V ágil na serra e vendido pela própria concessionária VW de Santos.",
+        warn: "Já passou dos 100 mil km: confirme se a correia dentada seca, bomba d'água e kit de suspensão já foram trocados.",
+        url: "https://www.grupocomeri.com.br/estoque/seminovos/polo-16-msi-total-flex-manual-8607782",
+        img: "https://s3.amazonaws.com/adset.images/fa22c04f-ef26-4a99-a989-63826736801920261030165623.jpeg"
+      },
+      {
+        rank: 24,
+        region: "santos",
+        distance: "Em Santos",
+        brand: "Citroën",
+        model: "C3 1.6 VTi Exclusive EAT6 Automático",
+        year: "2017/2018",
+        yearNum: 2018,
+        price: 56890,
+        km: 70000,
+        gear: "Automático 6M",
+        gearType: "auto",
+        body: "Hatch",
+        color: "Preto",
+        engine: "1.6 16V EC5 (118 cv)",
+        hasChain: false,
+        dealerType: "concessionaria",
+        dealer: "Comeri Omoda Santos",
+        address: "Av. Washington Luís, 44 - Vila Mathias, Santos",
+        score: "8.6/10",
+        badge: "AT confiável mais barato",
+        pro: "Apenas R$ 56.890 (sobram R$ 11.110!) em concessionária oficial com câmbio automático Aisin de 6 marchas (NÃO é AL4), motor 1.6 confiável, ar digital e para-brisa panorâmico Zenith.",
+        warn: "Contrate seguro com cobertura completa de vidros por causa do para-brisa Zenith e considere revenda um pouco mais lenta que HB20.",
+        url: "https://www.grupocomeri.com.br/estoque/seminovos/c3-16-vti-120-flex-exclusive-eat6-8548853",
+        img: "https://s3.amazonaws.com/adset.images/b29de803-df25-4ef9-935c-48c8cd5b0c1020261126165834.jpeg"
+      },
+      {
+        rank: 25,
+        region: "santos",
+        distance: "Em Santos",
+        brand: "Fiat",
+        model: "Cronos 1.3 Firefly Drive Manual",
+        year: "2019/2020",
+        yearNum: 2020,
+        price: 67890,
+        km: 76000,
+        gear: "Manual 5M",
+        gearType: "manual",
+        body: "Sedã",
+        color: "Consultar",
+        engine: "1.3 8V Firefly (109 cv)",
+        hasChain: true,
+        dealerType: "multimarcas",
+        dealer: "One Motors (Vila dos Carros)",
+        address: "Av. Washington Luís, 238 - Vila Mathias, Santos",
+        score: "8.6/10",
+        badge: "Sedã 525L corrente",
+        pro: "Motor 1.3 Firefly com corrente de comando, excelente consumo urbano/rodoviário, porta-malas enorme de 525 litros e manutenção muito barata em qualquer oficina de Santos.",
+        warn: "Versão Drive 2020 tem apenas 2 airbags; valide se o carro possui laudo cautelar 100% aprovado antes de fechar.",
+        url: "https://viladoscarros.com.br/veiculo/1852/fiat-cronos-13-firefly-drive-2305834",
+        img: "https://viladoscarros.com.br/uploads/listing_featured_photos_thumbs/thumb_listing_1852_END-3I56_01.webp"
+      },
+      {
+        rank: 26,
+        region: "baixada",
+        distance: "São Vicente (10 min)",
+        brand: "Fiat",
+        model: "Argo Drive 1.0 Firefly Manual",
+        year: "2024/2025",
+        yearNum: 2025,
+        price: 65990,
+        km: 74298,
+        gear: "Manual 5M",
+        gearType: "manual",
+        body: "Hatch",
+        color: "Branco",
+        engine: "1.0 6V Firefly (75 cv)",
+        hasChain: true,
+        dealerType: "multimarcas",
+        dealer: "Auto Esporte Multimarcas São Vicente",
+        address: "São Vicente - 10 min de Santos",
+        score: "8.5/10",
+        badge: "Argo Drive 2025 em SV",
+        pro: "Baixou de R$ 75.990 para R$ 65.990! Versão Drive 2024/2025 bem ao lado de Santos em São Vicente, motor Firefly de corrente de comando e direção elétrica leve.",
+        warn: "Rodou 74 mil km em pouco tempo (típico de frota/app): faça cautelar rigorosa e cheque embreagem e suspensão.",
+        url: "https://www.autoesportemultimarcas.com.br/carros/fiat/argo-drive-1-0-6v-flex/2025/975018/",
+        img: "https://resized-images.autoconf.com.br/951x720/filters:format(webp)/veiculos/fotos/975018/71d1ea7f-39d1-4af3-87d6-deacb107882f.jpg"
+      },
+      {
+        rank: 27,
+        region: "baixada",
+        distance: "São Vicente (10 min)",
+        brand: "Renault",
+        model: "Sandero GT Line 1.6 16V SCe Manual",
+        year: "2018/2019",
+        yearNum: 2019,
+        price: 59990,
+        km: 70544,
+        gear: "Manual 5M",
+        gearType: "manual",
+        body: "Hatch",
+        color: "Consultar",
+        engine: "1.6 16V SCe Nissan (118 cv)",
+        hasChain: true,
+        dealerType: "multimarcas",
+        dealer: "Auto Esporte Multimarcas São Vicente",
+        address: "São Vicente - 10 min de Santos",
+        score: "8.5/10",
+        badge: "1.6 corrente abaixo de 60k",
+        pro: "Motor 1.6 SCe de origem Nissan com corrente de comando, visual esportivo GT Line completo, espaço interno enorme para um hatch e R$ 8.010 de folga no orçamento.",
+        warn: "Acabamento interno simples; confirme estado da direção eletro-hidráulica e laudo cautelar.",
+        url: "https://www.autoesportemultimarcas.com.br/carros/renault/sandero-gt-line-flex-1-6-16v-5p/2019/1183830/",
+        img: "https://resized-images.autoconf.com.br/951x720/filters:format(webp)/veiculos/fotos/1183830/f845d732-b028-4565-854d-7e4156f94a90.jpg"
+      },
+      {
+        rank: 28,
+        region: "santos",
+        distance: "Em Santos",
+        brand: "Toyota",
+        model: "Corolla 2.0 XEi Flex Automático",
+        year: "2013/2014",
+        yearNum: 2014,
+        price: 64890,
+        km: 141468,
+        gear: "Automático 4M",
+        gearType: "auto",
+        body: "Sedã",
+        color: "Cinza",
+        engine: "2.0 16V Dual VVT-i (153 cv)",
+        hasChain: true,
+        dealerType: "concessionaria",
+        dealer: "Comeri Volkswagen Santos",
+        address: "Av. Washington Luís, 105 - Vila Mathias, Santos",
+        score: "8.4/10",
+        badge: "Clássico tanque de guerra",
+        pro: "Confiabilidade lendária da Toyota, bancos em couro, piloto automático, ar digital, corrente de comando e conforto de sedã médio em pátio de concessionária oficial de Santos.",
+        warn: "Com 141 mil km e 12+ anos, o Sentra 2.0 CVT 2019 de SP (opção #02) entrega muito mais modernidade e menos km pelo mesmo valor.",
+        url: "https://www.grupocomeri.com.br/estoque/seminovos/corolla-20-xei-16v-flex-4p-automatico-8683768",
+        img: "https://s3.amazonaws.com/adset.images/a284b49b-cd36-499d-b16d-af206c9a020520261204160029.jpeg"
+      }
+    ];
+
+    const state = {
+      search: "",
+      region: "all",
+      gear: "all",
+      body: "all",
+      sort: "rank",
+      maxPrice: BUDGET_CAP,
+      quick: "all",
+      compareIds: []
+    };
+
+    const el = {
+      grid: document.getElementById("carGrid"),
+      visibleCount: document.getElementById("visibleCount"),
+      searchInput: document.getElementById("searchInput"),
+      regionFilter: document.getElementById("regionFilter"),
+      gearFilter: document.getElementById("gearFilter"),
+      bodyFilter: document.getElementById("bodyFilter"),
+      sortSelect: document.getElementById("sortSelect"),
+      priceRange: document.getElementById("priceRange"),
+      priceRangeLabel: document.getElementById("priceRangeLabel"),
+      quickBtns: document.querySelectorAll(".quick-btn[data-quick]"),
+      resetFiltersBtn: document.getElementById("resetFiltersBtn"),
+      compareTray: document.getElementById("compareTray"),
+      compareChips: document.getElementById("compareChips"),
+      openCompareModalBtn: document.getElementById("openCompareModalBtn"),
+      clearCompareBtn: document.getElementById("clearCompareBtn"),
+      compareModal: document.getElementById("compareModal"),
+      closeCompareModalBtn: document.getElementById("closeCompareModalBtn"),
+      compareTableWrap: document.getElementById("compareTableWrap"),
+      themeToggle: document.getElementById("themeToggle")
+    };
+
+    const formatBRL = (val) => "R$ " + val.toLocaleString("pt-BR");
+    const formatKM = (val) => val.toLocaleString("pt-BR") + " km";
+
+    function getFilteredCars() {
+      const q = state.search.trim().toLowerCase();
+      let list = CARS.filter((car) => {
+        if (car.price > state.maxPrice) return false;
+        if (state.region !== "all" && car.region !== state.region) return false;
+        if (state.gear !== "all" && car.gearType !== state.gear) return false;
+        if (state.body !== "all" && car.body !== state.body) return false;
+        if (state.quick === "concessionaria" && car.dealerType !== "concessionaria") return false;
+        if (state.quick === "corrente" && !car.hasChain) return false;
+        if (state.quick === "lowkm" && car.km > 65000) return false;
+        if (q) {
+          const hay = `${car.brand} ${car.model} ${car.dealer} ${car.address} ${car.distance} ${car.year} ${car.engine}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list = [...list];
+      if (state.sort === "price_asc") list.sort((a, b) => a.price - b.price);
+      else if (state.sort === "km_asc") list.sort((a, b) => a.km - b.km);
+      else if (state.sort === "year_desc") list.sort((a, b) => b.yearNum - a.yearNum || a.km - b.km);
+      else list.sort((a, b) => a.rank - b.rank);
+
+      return list;
+    }
+
+    function renderCars() {
+      const list = getFilteredCars();
+      el.visibleCount.textContent = String(list.length);
+
+      if (!list.length) {
+        el.grid.innerHTML = `
+          <div class="empty-state">
+            <h3>Nenhum carro encontrado com esses filtros</h3>
+            <p>Ajuste o teto de preço, a região ou limpe os filtros rápidos para ver todos os 28 veículos selecionados em Santos e arredores.</p>
+            <button type="button" class="btn btn-primary" id="inlineResetBtn">Mostrar todos os 28 carros</button>
+          </div>
+        `;
+        document.getElementById("inlineResetBtn").addEventListener("click", resetFilters);
+        return;
+      }
+
+      el.grid.innerHTML = list.map((car) => {
+        const savings = BUDGET_CAP - car.price;
+        const isSelected = state.compareIds.includes(car.rank);
+        const rankStr = String(car.rank).padStart(2, "0");
+        const dealerTag = car.dealerType === "concessionaria" ? "Concessionária" : "Multimarcas";
+        const chainTag = car.hasChain ? "Corrente" : "Correia";
+
+        return `
+          <article class="car-card ${car.isPick ? "is-pick" : ""}">
+            <div class="car-photo-wrap">
+              <img
+                src="${car.img}"
+                alt="${car.brand} ${car.model} ${car.year} na ${car.dealer}"
+                loading="lazy"
+                onerror="this.parentElement.innerHTML='<div class=\\'photo-fallback\\'><i class=\\'ph ph-car-simple\\' style=\\'font-size:1.85rem\\'></i><span>${car.brand} ${car.model} (${car.year})</span></div>'"
+              >
+            </div>
+
+            <div class="car-head">
+              <div>
+                <div class="car-rank-line">
+                  <span class="rank-badge">#${rankStr}</span>
+                  <span class="meta-tag">${car.distance}</span>
+                  <span class="meta-tag">${car.badge}</span>
+                  <span class="meta-tag">${dealerTag}</span>
+                </div>
+                <h3 class="car-title">${car.brand} ${car.model}</h3>
+              </div>
+              <div class="car-price-wrap">
+                <div class="car-price">${formatBRL(car.price)}</div>
+                <div class="car-savings">Sobra ${formatBRL(savings)}</div>
+              </div>
+            </div>
+
+            <div class="car-specs-strip">
+              <div class="spec-cell">
+                <span class="spec-k">Ano</span>
+                <span class="spec-v">${car.year}</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-k">Quilometragem</span>
+                <span class="spec-v">${formatKM(car.km)}</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-k">Câmbio</span>
+                <span class="spec-v">${car.gear}</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-k">Distribuição</span>
+                <span class="spec-v">${chainTag}</span>
+              </div>
+            </div>
+
+            <div class="car-body">
+              <div class="car-dealer">
+                <i class="ph-bold ph-map-pin" aria-hidden="true"></i>
+                <span><strong>${car.dealer}</strong> - ${car.address}</span>
+              </div>
+
+              <div class="car-notes">
+                <div class="note-pro">
+                  <span class="note-label">Ponto forte (${car.engine})</span>
+                  ${car.pro}
+                </div>
+                <div class="note-warn">
+                  <span class="note-label">Atenção antes de fechar</span>
+                  ${car.warn}
+                </div>
+              </div>
+            </div>
+
+            <div class="car-footer">
+              <span class="score-pill">
+                <i class="ph-fill ph-star" aria-hidden="true"></i>
+                Nota ${car.score}
+              </span>
+              <div class="card-actions">
+                <button
+                  type="button"
+                  class="compare-btn ${isSelected ? "is-selected" : ""}"
+                  data-compare-id="${car.rank}"
+                  aria-pressed="${isSelected}"
+                >
+                  <i class="ph-bold ${isSelected ? "ph-check" : "ph-scales"}" aria-hidden="true"></i>
+                  ${isSelected ? "No comparador" : "Comparar"}
+                </button>
+                <a class="btn btn-primary" href="${car.url}" target="_blank" rel="noopener noreferrer">
+                  Abrir anúncio
+                  <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      el.grid.querySelectorAll("[data-compare-id]").forEach((btn) => {
+        btn.addEventListener("click", () => toggleCompare(Number(btn.dataset.compareId)));
+      });
+    }
+
+    function toggleCompare(rankId) {
+      const idx = state.compareIds.indexOf(rankId);
+      if (idx !== -1) {
+        state.compareIds.splice(idx, 1);
+      } else {
+        if (state.compareIds.length >= 3) {
+          state.compareIds.shift();
+        }
+        state.compareIds.push(rankId);
+      }
+      renderCars();
+      renderCompareTray();
+    }
+
+    function renderCompareTray() {
+      if (!state.compareIds.length) {
+        el.compareTray.classList.remove("is-visible");
+        return;
+      }
+      el.compareTray.classList.add("is-visible");
+      const selected = state.compareIds.map((id) => CARS.find((c) => c.rank === id)).filter(Boolean);
+      el.compareChips.innerHTML = `
+        <span><strong>${selected.length}/3</strong> selecionados:</span>
+        ${selected.map((c) => `
+          <span class="compare-chip">
+            #${String(c.rank).padStart(2, "0")} ${c.brand} ${c.model.split(" ").slice(0, 2).join(" ")} (${formatBRL(c.price)})
+            <button type="button" aria-label="Remover ${c.brand} ${c.model}" data-remove-id="${c.rank}">
+              <i class="ph-bold ph-x"></i>
+            </button>
+          </span>
+        `).join("")}
+      `;
+      el.compareChips.querySelectorAll("[data-remove-id]").forEach((btn) => {
+        btn.addEventListener("click", () => toggleCompare(Number(btn.dataset.removeId)));
+      });
+    }
+
+    function openCompareModal() {
+      const selected = state.compareIds.map((id) => CARS.find((c) => c.rank === id)).filter(Boolean);
+      if (!selected.length) return;
+      const rows = [
+        ["Modelo", (c) => `<strong>#${String(c.rank).padStart(2, "0")} ${c.brand} ${c.model}</strong>`],
+        ["Região", (c) => `<strong>${c.distance}</strong>`],
+        ["Preço hoje", (c) => `<strong style="color:var(--accent)">${formatBRL(c.price)}</strong> (sobra ${formatBRL(BUDGET_CAP - c.price)})`],
+        ["Ano / KM", (c) => `<strong>${c.year}</strong> - ${formatKM(c.km)}`],
+        ["Motor", (c) => `${c.engine} (${c.hasChain ? "Corrente de comando" : "Correia dentada"})`],
+        ["Câmbio", (c) => c.gear],
+        ["Loja", (c) => `${c.dealer} (${c.address})`],
+        ["Nota técnica", (c) => `<strong>${c.score}</strong>`],
+        ["Ponto forte", (c) => c.pro],
+        ["Atenção", (c) => c.warn],
+        ["Anúncio", (c) => `<a class="btn btn-primary" href="${c.url}" target="_blank" rel="noopener noreferrer">Abrir anúncio</a>`]
+      ];
+      el.compareTableWrap.innerHTML = `
+        <table class="compare-table">
+          <tbody>
+            ${rows.map(([label, fn]) => `
+              <tr>
+                <th>${label}</th>
+                ${selected.map((c) => `<td>${fn(c)}</td>`).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+      el.compareModal.classList.add("is-open");
+    }
+
+    function resetFilters() {
+      state.search = "";
+      state.region = "all";
+      state.gear = "all";
+      state.body = "all";
+      state.sort = "rank";
+      state.maxPrice = BUDGET_CAP;
+      state.quick = "all";
+      el.searchInput.value = "";
+      el.regionFilter.value = "all";
+      el.gearFilter.value = "all";
+      el.bodyFilter.value = "all";
+      el.sortSelect.value = "rank";
+      el.priceRange.value = String(BUDGET_CAP);
+      el.priceRangeLabel.textContent = formatBRL(BUDGET_CAP);
+      el.quickBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.quick === "all"));
+      renderCars();
+    }
+
+    // Event bindings
+    el.searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderCars();
+    });
+    el.regionFilter.addEventListener("change", (e) => {
+      state.region = e.target.value;
+      renderCars();
+    });
+    el.gearFilter.addEventListener("change", (e) => {
+      state.gear = e.target.value;
+      renderCars();
+    });
+    el.bodyFilter.addEventListener("change", (e) => {
+      state.body = e.target.value;
+      renderCars();
+    });
+    el.sortSelect.addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderCars();
+    });
+    el.priceRange.addEventListener("input", (e) => {
+      state.maxPrice = Number(e.target.value);
+      el.priceRangeLabel.textContent = formatBRL(state.maxPrice);
+      renderCars();
+    });
+    el.quickBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.quick = btn.dataset.quick;
+        el.quickBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        renderCars();
+      });
+    });
+    el.resetFiltersBtn.addEventListener("click", resetFilters);
+    el.openCompareModalBtn.addEventListener("click", openCompareModal);
+    el.clearCompareBtn.addEventListener("click", () => {
+      state.compareIds = [];
+      renderCars();
+      renderCompareTray();
+    });
+    el.closeCompareModalBtn.addEventListener("click", () => el.compareModal.classList.remove("is-open"));
+    el.compareModal.addEventListener("click", (e) => {
+      if (e.target === el.compareModal) el.compareModal.classList.remove("is-open");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") el.compareModal.classList.remove("is-open");
+    });
+
+    // Theme toggle with persistence
+    function applyTheme(mode) {
+      document.documentElement.setAttribute("data-theme", mode);
+      const icon = el.themeToggle.querySelector("i");
+      const label = el.themeToggle.querySelector("span");
+      if (mode === "dark") {
+        icon.className = "ph-bold ph-sun";
+        label.textContent = "Claro";
+      } else {
+        icon.className = "ph-bold ph-moon";
+        label.textContent = "Escuro";
+      }
+    }
+
+    const savedTheme = localStorage.getItem("santos_cars_theme");
+    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(savedTheme || (systemDark ? "dark" : "light"));
+
+    el.themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem("santos_cars_theme", next);
+      applyTheme(next);
+    });
+
+    // Checklist persistence
+    const savedChecks = JSON.parse(localStorage.getItem("santos_cars_checks") || "{}");
+    document.querySelectorAll("#checklistContainer input[type='checkbox']").forEach((box) => {
+      const key = box.dataset.checkId;
+      if (savedChecks[key]) {
+        box.checked = true;
+        box.closest(".check-card").classList.add("is-checked");
+      }
+      box.addEventListener("change", () => {
+        savedChecks[key] = box.checked;
+        box.closest(".check-card").classList.toggle("is-checked", box.checked);
+        localStorage.setItem("santos_cars_checks", JSON.stringify(savedChecks));
+      });
+    });
+
+    // Scroll reveal via IntersectionObserver
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach((node) => observer.observe(node));
+
+    renderCars();
+  </script>
+</body>
+</html>
