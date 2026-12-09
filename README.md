@@ -1,6 +1,6 @@
 # rastreador_carros
 
-Sistema completo em Python + painel estático (`index.html`) para rastrear, filtrar, auditar mecanicamente e ranquear os melhores carros usados até **R$ 68.000** à venda em **Santos, Baixada Santista, ABC Paulista e SP Sul (corredor Imigrantes/Anchieta)**.
+Sistema completo em Python + painel estático (`index.html`) para rastrear, filtrar, auditar mecanicamente e ranquear os melhores carros usados de **R$ 22.000 a R$ 68.000** (incluindo aba dedicada **Até R$ 35 mil + negociáveis até R$ 38k** e **Até R$ 53 mil**) à venda em **Santos, Baixada Santista, ABC Paulista e SP Sul (corredor Imigrantes/Anchieta)**.
 
 ---
 
@@ -27,6 +27,7 @@ O rastreador trabalha em **duas camadas** e respeita bloqueios anti-bot:
 - **Camada HTTP direta (`BeautifulSoup`, sem precisar de navegador):**
   - **Grupo Comeri** (`grupocomeri.com.br/estoque/seminovos`): concessionárias oficiais VW, Nissan e Omoda em Santos, Guarujá, Praia Grande, Itanhaém e Peruíbe.
   - **Vila dos Carros** (`viladoscarros.com.br`): shopping de automóveis em Santos (`location[]=1`) e Praia Grande (`location[]=2`), ordenado por menor preço.
+  - **NaPista** (`napista.com.br`): catálogo SSR de multimarcas na Baixada Santista (Santos, São Vicente, Guarujá, Praia Grande, Itanhaém, Peruíbe) e ABC Paulista (Diadema, São Bernardo, Santo André, São Caetano) para a faixa econômica (até R$ 38 mil), com enriquecimento de descrição, opcionais (ar-condicionado) e FIPE.
   - **Boqueirão Veículos** (`boqueiraoveiculos.com.br`) e **Prestes Multimarcas** (`prestesmultimarcas.com.br`).
 - **Camada SPA via Playwright (`--with-browser`):**
   - **Absoluta Chevrolet** (Santos, Guarujá e Praia Grande).
@@ -40,8 +41,8 @@ O rastreador trabalha em **duas camadas** e respeita bloqueios anti-bot:
 Todos os anúncios brutos coletados passam por regras determinísticas definidas em `tracker/config.py` e `tracker/scorer.py`:
 
 - **Rejeição automática (barrados):**
-  - Câmbios problemáticos: `PowerShift` (incluindo Ford EcoSport/Fiesta/Focus automáticos pré-2018 mesmo sem o nome no título), `Dualogic`, `I-Motion`, `Easytronic`, automatizados monoembreagem, PSA automáticos pré-2018 (`AL4`) e Renault Sandero/Logan/Duster automáticos pré-2018 sem CVT (`DP0/AL4` e `Easy'R`).
-  - Motos, utilitários comerciais pesados, modelos muito antigos (`< 2013`), quilometragem acima de `150.000 km` e importados premium antigos ("resto de rico" como Audi/BMW/Mercedes/Chrysler nessa faixa).
+  - Câmbios problemáticos: `PowerShift` (incluindo Ford EcoSport/Fiesta/Focus automáticos pré-2018 mesmo sem o nome no título), `Dualogic` (incluindo Fiat compactos automáticos pré-2018), `I-Motion` (incluindo VW compactos automáticos pré-2018), `Easytronic`, automatizados monoembreagem, PSA automáticos pré-2018 (`AL4`/`BVA`) e Renault Sandero/Logan/Duster automáticos pré-2018 sem CVT (`DP0/AL4` e `Easy'R`).
+  - Motos/scooters (ex.: Comeri Suzuki Motos, Dafra, Zontes, Yamaha, Honda CG/XR), utilitários comerciais pesados, modelos antigos (`< 2010` até R$ 38 mil; `< 2013` acima de R$ 38 mil), versões básicas sem ar-condicionado quando informadas na ficha, anúncios com passagem por leilão/sinistro/repasse sem garantia, lojas com pegadinha de "preço = entrada + financiamento" (ex.: Lions Seminovos), quilometragem acima de `150.000 km` e importados premium antigos ("resto de rico").
   - Cidades fora do raio prático de quem mora em Santos (ex.: Taubaté, Campinas, Limeira, Indaiatuba, Sorocaba).
 - **Inteligência mecânica e antifraude de hodômetro:**
   - Reconhece motores com **corrente de comando** (Hyundai Gamma/Kappa/TGDI, Nissan HR16DE/MR20DE, Honda i-VTEC, Toyota Dual VVT-i, Fiat/Citroën Firefly, Renault SCe, GM 1.4 Turbo Ecotec) e dá bônus de confiabilidade.
@@ -87,7 +88,7 @@ rastreador_carros/
 ```bash
 pip install -r requirements.txt
 
-# 1. Rodar coleta rápida (fontes HTTP: Comeri, Vila dos Carros, Boqueirão) mantendo todos os válidos (R$ 38k a R$ 68k)
+# 1. Rodar coleta rápida (fontes HTTP: Comeri, Vila dos Carros, Boqueirão e NaPista) mantendo todos os válidos (R$ 22k a R$ 68k)
 python run_tracker.py --max-price 68000 --top 0 --sync-html
 
 # 2. (Opcional) Rodar coleta completa incluindo lojas SPA (Absoluta, Sinal, Reauto, 313, Auto Esporte SV)

@@ -25,6 +25,10 @@ class RawListing:
     url: str
     img: str
     raw_text: str = ""
+    description: str = ""
+    has_ac: bool | None = None
+    fipe_price: int = 0
+    doors: int = 0
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -61,6 +65,8 @@ class ScoredCar:
     url: str
     img: str
     suspiciousKm: bool = False
+    hasAc: bool | None = None
+    fipePrice: int = 0
 
     def to_frontend_dict(self) -> dict:
         payload = asdict(self)

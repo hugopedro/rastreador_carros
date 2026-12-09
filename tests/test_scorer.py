@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import unittest
 
+from tracker.collectors import parse_year
 from tracker.models import RawListing
 from tracker.scorer import (
     classify_region,
     has_timing_chain,
     has_wet_timing_belt,
     infer_body_type,
+    is_below_fipe_caution,
     is_mechanical_trap,
     is_suspicious_mileage,
     rank_listings,
@@ -183,6 +185,134 @@ class ScorerTests(unittest.TestCase):
         honda_city = make_listing(brand="Honda", model="City 1.5 DX Flex Manual")
         self.assertEqual(infer_body_type(gol_city), "Hatch")
         self.assertEqual(infer_body_type(honda_city), "Sedã")
+
+    def test_dynamic_min_year_for_budget_tier_vs_standard_tier(self) -> None:
+        corsa_2011_budget = make_listing(
+            brand="Chevrolet", model="Corsa 1.4 Maxx", year="2011/2011", year_num=2011, price=33900, has_ac=True
+        )
+        fit_2009_budget = make_listing(
+            brand="Honda", model="Fit 1.4 LX", year="2009/2009", year_num=2009, price=34900, has_ac=True
+        )
+        corsa_2011_over_38k = make_listing(
+            brand="Chevrolet", model="Corsa 1.4 Maxx", year="2011/2011", year_num=2011, price=39900, has_ac=True
+        )
+
+        self.assertFalse(is_mechanical_trap(corsa_2011_budget)[0])
+        self.assertTrue(is_mechanical_trap(fit_2009_budget)[0])
+        self.assertTrue(is_mechanical_trap(corsa_2011_over_38k)[0])
+
+    def test_rejects_no_ac_motorcycles_auctions_and_financing_bait(self) -> None:
+        traps = [
+            make_listing(brand="Volkswagen", model="Up 1.0 Take", year_num=2015, price=29890, has_ac=False),
+            make_listing(brand="Zontes", model="E 350", dealer="Comeri Suzuki Motos Santos", year_num=2025, price=31890),
+            make_listing(brand="Yamaha", model="NMAX 160 ABS", year_num=2024, price=21890),
+            make_listing(brand="Nissan", model="March 1.0 S", dealer="Lions Seminovos - SBC", year_num=2019, price=37599),
+            make_listing(
+                brand="Chevrolet",
+                model="Cobalt 1.4 LS",
+                year_num=2013,
+                price=37700,
+                description="Veículo com passagem por leilão. Impecável.",
+            ),
+            make_listing(
+                brand="Ford",
+                model="Fiesta 1.6 Rocam",
+                year_num=2013,
+                price=28900,
+                description="Vendido no repasse e sem garantia.",
+            ),
+            make_listing(
+                brand="Renault",
+                model="Sandero 1.0",
+                year_num=2018,
+                price=33499,
+                description="O valor anunciado refere-se à entrada mais financiamento.",
+            ),
+            make_listing(brand="Citroën", model="C3 1.6 Exclusive BVA", year_num=2011, price=34900),
+        ]
+        for listing in traps:
+            rejected, reason = is_mechanical_trap(listing)
+            self.assertTrue(rejected, f"Expected rejection for {listing.brand} {listing.model} ({listing.dealer})")
+            self.assertTrue(bool(reason))
+
+    def test_word_boundary_does_not_reject_bruno_dealer_as_uno(self) -> None:
+        sandero = make_listing(
+            brand="Renault",
+            model="Sandero 1.6 Expression",
+            dealer="Bruno Multimarcas",
+            gear="Manual 5M",
+            year_num=2015,
+            price=34900,
+            has_ac=True,
+            raw_text="Renault Sandero 1.6 Bruno Multimarcas",
+        )
+        self.assertFalse(is_mechanical_trap(sandero)[0])
+
+    def test_parse_year_handles_1990s_and_rejects_old_cars(self) -> None:
+        year_str, year_num = parse_year("Vectra 1997/1998 Gasolina")
+        self.assertEqual(year_str, "1997/1998")
+        self.assertEqual(year_num, 1998)
+
+    def test_budget_timing_chain_and_wet_belt_precision(self) -> None:
+        fiesta_rocam = make_listing(brand="Ford", model="Fiesta 1.6 Rocam Flex", year_num=2014)
+        new_fiesta_sigma = make_listing(brand="Ford", model="Fiesta 1.6 16V SE Sedan", year_num=2012)
+        march_16v_old = make_listing(brand="Nissan", model="March 1.0 16V S Flex", year_num=2013)
+        march_12v_new = make_listing(brand="Nissan", model="March 1.0 12V Flex SV", year_num=2016)
+        march_16 = make_listing(brand="Nissan", model="March 1.6 S 16V", year_num=2015)
+        tiida = make_listing(brand="Nissan", model="Tiida 1.8 Flex S", year_num=2012)
+        livina_18 = make_listing(brand="Nissan", model="Livina 1.8 16V S", year_num=2013)
+        livina_16 = make_listing(brand="Nissan", model="Livina 1.6 16V S", year_num=2012)
+        ka_2018_sigma = make_listing(brand="Ford", model="Ka 1.5 SE Plus", year_num=2018)
+        peugeot_208_12 = make_listing(brand="Peugeot", model="208 1.2 Active Pack", year_num=2017)
+
+        self.assertTrue(has_timing_chain(fiesta_rocam))
+        self.assertFalse(has_timing_chain(new_fiesta_sigma))
+        self.assertFalse(has_timing_chain(march_16v_old))
+        self.assertTrue(has_timing_chain(march_12v_new))
+        self.assertTrue(has_timing_chain(march_16))
+        self.assertTrue(has_timing_chain(tiida))
+        self.assertTrue(has_timing_chain(livina_18))
+        self.assertFalse(has_timing_chain(livina_16))
+        self.assertFalse(has_wet_timing_belt(ka_2018_sigma))
+        self.assertTrue(has_wet_timing_belt(peugeot_208_12))
+
+    def test_below_fipe_caution_flags_suspicious_discounts(self) -> None:
+        normal = make_listing(brand="Ford", model="Fiesta 1.6 Rocam", year_num=2014, price=33990, fipe_price=36039)
+        too_cheap = make_listing(brand="Nissan", model="March 1.0 16V S", year_num=2014, price=28990, fipe_price=36894)
+        self.assertFalse(is_below_fipe_caution(normal)[0])
+        self.assertTrue(is_below_fipe_caution(too_cheap)[0])
+
+    def test_street_santana_in_praia_grande_is_not_excluded_and_disguised_imotion_rejected(self) -> None:
+        fiesta_pg = make_listing(
+            brand="Ford",
+            model="Fiesta 1.6 Rocam Flex",
+            city="Praia Grande",
+            address="Rua Santana do Ipanema - Ocian - Praia Grande",
+            dealer="Ailton Automoveis",
+            gear="Manual 5M",
+            year_num=2014,
+            price=33990,
+            has_ac=True,
+        )
+        polo_imotion = make_listing(
+            brand="Volkswagen",
+            model="Polo 1.6 Sedan Comfortline",
+            gear="Automático",
+            year_num=2011,
+            price=37900,
+            has_ac=True,
+        )
+        punto_dualogic = make_listing(
+            brand="Fiat",
+            model="Punto 1.6 Essence",
+            gear="Automático",
+            year_num=2014,
+            price=36900,
+            has_ac=True,
+        )
+        self.assertFalse(is_mechanical_trap(fiesta_pg)[0])
+        self.assertTrue(is_mechanical_trap(polo_imotion)[0])
+        self.assertTrue(is_mechanical_trap(punto_dualogic)[0])
 
 
 if __name__ == "__main__":

@@ -7,16 +7,28 @@ HTTP 403 or an anti-bot/CAPTCHA challenge.
 
 from __future__ import annotations
 
+import json
 import logging
 import re
 import ssl
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from typing import Callable
 
 from bs4 import BeautifulSoup
 
-from .config import BLOCK_MARKERS, HTTP_HEADERS
+from .config import (
+    BLOCK_MARKERS,
+    BUDGET_TIER_MAX_PRICE,
+    BUDGET_TIER_MIN_YEAR,
+    DEFAULT_MAX_KM,
+    HARD_REJECT_KEYWORDS,
+    HTTP_HEADERS,
+    NAPISTA_CITIES,
+    NAPISTA_TARGET_MODELS,
+    REJECTED_DEALERS,
+)
 from .models import RawListing
 
 logger = logging.getLogger(__name__)
@@ -61,10 +73,10 @@ def parse_km(text: str) -> int:
 
 
 def parse_year(text: str) -> tuple[str, int]:
-    m_pair = re.search(r"(20[0-2]\d)\s*/\s*(20[0-2]\d)", text)
+    m_pair = re.search(r"(19[6-9]\d|20[0-2]\d)\s*/\s*(19[6-9]\d|20[0-2]\d)", text)
     if m_pair:
         return f"{m_pair.group(1)}/{m_pair.group(2)}", int(m_pair.group(2))
-    m_single = re.search(r"\b(20[0-2]\d)\b", text)
+    m_single = re.search(r"\b(19[6-9]\d|20[0-2]\d)\b", text)
     if m_single:
         yr = int(m_single.group(1))
         return f"{yr}/{yr}", yr
@@ -84,7 +96,7 @@ def infer_gear(text: str) -> str:
     return "Manual 5M"
 
 
-def collect_grupo_comeri(min_price: int, max_price: int, max_pages: int = 10) -> list[RawListing]:
+def collect_grupo_comeri(min_price: int, max_price: int, max_pages: int = 14) -> list[RawListing]:
     """Collect live listings from Grupo Comeri (official VW/Nissan/Omoda dealerships)."""
     items: list[RawListing] = []
     seen_urls: set[str] = set()
@@ -174,7 +186,7 @@ def collect_vila_dos_carros(min_price: int, max_price: int) -> list[RawListing]:
     locations = [("1", "Santos", "Av. Washington Luís, 238 - Vila Mathias, Santos"), ("2", "Praia Grande", "Av. Pres. Kennedy, 3113 - Aviação, Praia Grande")]
 
     for loc_id, city, default_addr in locations:
-        for page in range(1, 6):
+        for page in range(1, 9):
             url = (
                 f"https://viladoscarros.com.br/listing-result"
                 f"?location[]={loc_id}&orders=price_asc&order=price_asc&page={page}"
@@ -374,6 +386,254 @@ def collect_prestes_multimarcas(min_price: int, max_price: int) -> list[RawListi
 
     logger.info("Prestes Multimarcas: %d listings collected", len(items))
     return items
+
+
+def _extract_next_data(html: str) -> dict | None:
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(1))
+    except json.JSONDecodeError:
+        return None
+
+
+def _detect_ac_from_equipments(equipments: list, description: str) -> bool | None:
+    eq_names = [
+        str(e.get("name", e) if isinstance(e, dict) else e).strip().lower()
+        for e in equipments
+    ]
+    eq_joined = " ".join(eq_names)
+    desc_low = description.lower()
+
+    if any(k in eq_joined for k in ("ar condicionado", "ar-condicionado", "ar digital")):
+        return True
+    if re.search(r"ar[- ]?condicionado|ar gelando|\bcompleto\b", desc_low):
+        return True
+    if re.search(r"\bsem ar\b|\bb[áa]sico\b", desc_low):
+        return False
+    if len(eq_names) >= 2:
+        return False
+    return None
+
+
+def _as_text(value: object) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, dict):
+        for key in ("name", "label", "value", "code", "description"):
+            if value.get(key):
+                return str(value[key]).strip()
+        return ""
+    return str(value).strip()
+
+
+def _napista_gear_label(transmission_type: object, fallback_text: str) -> str:
+    t = _as_text(transmission_type).upper()
+    low = fallback_text.lower()
+    if any(k in low for k in ("automatizado", "dualogic", "i-motion", "i motion", "powershift", "easy'r", "easytronic")):
+        return "Automatizado"
+    if "cvt" in low or "xtronic" in low or "CVT" in t:
+        return "CVT Automático"
+    if any(k in t for k in ("AUTOMATIC", "AUTOMATICO", "AUTOMÁTICO")):
+        return "Automático"
+    if "MANUAL" in t:
+        return "Manual 5M"
+    return infer_gear(fallback_text)
+
+
+def _passes_napista_prefilter(offer: dict, min_price: int, max_price: int) -> bool:
+    price = offer.get("price") or 0
+    if not (min_price <= price <= min(max_price, BUDGET_TIER_MAX_PRICE)):
+        return False
+    model_year = offer.get("modelYear") or 0
+    if model_year and model_year < BUDGET_TIER_MIN_YEAR:
+        return False
+    km = offer.get("mileage") or 0
+    if km > DEFAULT_MAX_KM or km == 1:
+        return False
+    seller = (offer.get("seller") or "").lower()
+    if any(bad in seller for bad in REJECTED_DEALERS):
+        return False
+    title_low = f"{offer.get('makeName', '')} {offer.get('versionName', '')}".lower()
+    if any(bad in title_low for bad in HARD_REJECT_KEYWORDS if len(bad.strip()) > 4):
+        return False
+    if re.search(r"\b(uno|mobi|kwid|bva|al4)\b", title_low):
+        return False
+    return True
+
+
+def _fetch_napista_detail(offer_stub: dict) -> RawListing | None:
+    oid = offer_stub.get("id")
+    if not oid:
+        return None
+    url = f"https://napista.com.br/anuncios/{oid}"
+    html = fetch_html(url, timeout=14)
+    if not html:
+        return None
+    data = _extract_next_data(html)
+    if not data:
+        return None
+
+    try:
+        root = data.get("props", {}).get("pageProps", {}).get("offer") or {}
+        o = root.get("offer") or {}
+        md = root.get("modelDetails") or {}
+        pd = root.get("pricingDetails") or {}
+        sl = root.get("seller") or {}
+
+        price = int(o.get("price") or offer_stub.get("price") or 0)
+        if price <= 0:
+            return None
+
+        mfg = int(o.get("manufacturedYear") or offer_stub.get("manufacturedYear") or 0)
+        mod = int(o.get("modelYear") or offer_stub.get("modelYear") or mfg or 0)
+        year_str = f"{mfg}/{mod}" if mfg and mod else (f"{mod}/{mod}" if mod else "Consultar")
+        year_num = mod
+        km = int(o.get("mileage") or offer_stub.get("mileage") or 0)
+
+        brand = (_as_text(md.get("make")) or _as_text(o.get("makeName")) or _as_text(offer_stub.get("makeName")) or "Consultar").title()
+        model_base = _as_text(md.get("model")) or _as_text(o.get("modelName")) or _as_text(offer_stub.get("modelName"))
+        version = _as_text(md.get("version")) or _as_text(o.get("compVersionName")) or _as_text(offer_stub.get("versionName"))
+        if model_base and model_base.lower() not in version.lower():
+            model = f"{model_base} {version}".strip()
+        else:
+            model = re.sub(rf"^{re.escape(brand)}\s+", "", version, flags=re.I).strip() or version
+
+        loc = sl.get("location") or o.get("location") or offer_stub.get("location") or {}
+        city = (_as_text(loc.get("city")) or _as_text(offer_stub.get("_query_city")) or "Santos").title()
+        neighborhood = _as_text(loc.get("neighborhood")).title()
+        street = _as_text(loc.get("street")).title()
+        addr_parts = [p for p in (street, neighborhood, city) if p]
+        address = " - ".join(addr_parts) if addr_parts else f"{city}, SP"
+
+        dealer = _as_text(sl.get("name")) or _as_text(o.get("seller")) or _as_text(offer_stub.get("seller")) or "Multimarcas"
+        description = _as_text(o.get("description")).replace("\n", " ").strip()
+        equipments = o.get("equipments") or []
+        has_ac = _detect_ac_from_equipments(equipments, description)
+
+        transmission_raw = o.get("transmissionType") or md.get("transmissionType") or ""
+        gear = _napista_gear_label(transmission_raw, f"{model} {description[:220]}")
+
+        photos = o.get("photos") or offer_stub.get("photos") or []
+        img = ""
+        if photos and isinstance(photos[0], dict):
+            img = photos[0].get("url") or photos[0].get("externalUrl") or ""
+
+        fipe_price = int(pd.get("fipePrice") or o.get("fipePrice") or 0)
+        doors_raw = _as_text(o.get("doors")) or _as_text(md.get("numberOfDoors"))
+        doors_match = re.search(r"\d+", doors_raw)
+        doors = int(doors_match.group(0)) if doors_match else 0
+
+        return RawListing(
+            source="NaPista",
+            dealer=dealer,
+            dealer_type="multimarcas",
+            city=city,
+            address=address,
+            brand=brand,
+            model=model,
+            year=year_str,
+            year_num=year_num,
+            price=price,
+            km=km,
+            gear=gear,
+            color=(_as_text(o.get("color")) or "Consultar").title(),
+            url=url,
+            img=img,
+            raw_text=f"{brand} {model} {year_str} {gear} {dealer} {city}",
+            description=description[:700],
+            has_ac=has_ac,
+            fipe_price=fipe_price,
+            doors=doors,
+        )
+    except Exception as exc:
+        logger.warning("Skipping NaPista detail %s (%s)", oid, exc)
+        return None
+
+
+def collect_napista(min_price: int, max_price: int) -> list[RawListing]:
+    """Collect budget-tier (<= R$ 38k) live listings from NaPista across Baixada Santista & ABC."""
+    if min_price > BUDGET_TIER_MAX_PRICE:
+        return []
+
+    search_jobs: list[tuple[str, str]] = []
+    for city_label, city_slug in NAPISTA_CITIES:
+        search_jobs.append((city_label, f"https://napista.com.br/busca/carro-ate-38-mil-em-{city_slug}/"))
+        if city_slug in ("praia-grande-sp", "diadema-sp", "sao-bernardo-do-campo-sp", "santo-andre-sp", "sao-caetano-do-sul-sp"):
+            search_jobs.append((city_label, f"https://napista.com.br/busca/carro-ate-35-mil-em-{city_slug}/"))
+
+    target_cities = (
+        ("Praia Grande", "praia-grande-sp"),
+        ("Diadema", "diadema-sp"),
+        ("São Bernardo do Campo", "sao-bernardo-do-campo-sp"),
+        ("Santo André", "santo-andre-sp"),
+    )
+    for model_slug in NAPISTA_TARGET_MODELS:
+        for city_label, city_slug in target_cities:
+            search_jobs.append((city_label, f"https://napista.com.br/busca/carro-{model_slug}-ate-38-mil-em-{city_slug}/"))
+
+    def _fetch_search(job: tuple[str, str]) -> list[dict]:
+        city_label, url = job
+        html = fetch_html(url, timeout=12)
+        if not html:
+            return []
+        data = _extract_next_data(html)
+        if not data:
+            return []
+        offers = data.get("props", {}).get("pageProps", {}).get("searchResult", {}).get("offers") or []
+        for offer in offers:
+            offer["_query_city"] = city_label
+        return offers
+
+    stubs: dict[str, dict] = {}
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for batch in pool.map(_fetch_search, search_jobs):
+            for offer in batch:
+                oid = offer.get("id")
+                if oid and oid not in stubs and _passes_napista_prefilter(offer, min_price, max_price):
+                    stubs[oid] = offer
+
+    logger.info("NaPista: %d budget candidates pre-filtered; enriching details...", len(stubs))
+
+    items: list[RawListing] = []
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for listing in pool.map(_fetch_napista_detail, stubs.values()):
+            if listing and min_price <= listing.price <= max_price:
+                items.append(listing)
+
+    logger.info("NaPista: %d listings collected", len(items))
+    return items
+
+
+def _enrich_budget_http_ac(listings: list[RawListing]) -> None:
+    """Confirm air-conditioning presence on <= R$ 38k non-NaPista HTTP listings."""
+    targets = [
+        item for item in listings
+        if item.has_ac is None
+        and item.price <= BUDGET_TIER_MAX_PRICE
+        and item.source != "NaPista"
+        and item.url.startswith("http")
+        and "suzuki motos" not in item.dealer.lower()
+    ]
+    if not targets:
+        return
+
+    def _check_ac(item: RawListing) -> None:
+        html = fetch_html(item.url, timeout=12)
+        if not html:
+            return
+        soup = BeautifulSoup(html, "html.parser")
+        for tag in soup(["script", "style", "noscript"]):
+            tag.decompose()
+        txt = " ".join(soup.get_text(" ", strip=True).split())
+        if re.search(r"ar[- ]?condicionado", txt, re.I):
+            item.has_ac = True
+        else:
+            item.has_ac = False
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(_check_ac, targets))
 
 
 def collect_spa_dealers_playwright(min_price: int, max_price: int) -> list[RawListing]:
@@ -606,18 +866,46 @@ HTTP_COLLECTORS: tuple[Callable[[int, int], list[RawListing]], ...] = (
     collect_vila_dos_carros,
     collect_boqueirao_veiculos,
     collect_prestes_multimarcas,
+    collect_napista,
 )
 
 
+def _listing_priority(item: RawListing) -> tuple[int, int, int, int]:
+    """Higher tuple wins when deduplicating the same physical car across portals."""
+    return (
+        1 if item.dealer_type == "concessionaria" else 0,
+        1 if item.source != "NaPista" else 0,
+        1 if item.has_ac is True else 0,
+        -item.price,
+    )
+
+
 def collect_all(min_price: int, max_price: int, with_browser: bool = False) -> list[RawListing]:
-    """Run all enabled collectors and deduplicate by canonical listing URL."""
+    """Run all enabled collectors and deduplicate by URL and physical vehicle fingerprint."""
     all_items: list[RawListing] = []
     for collector in HTTP_COLLECTORS:
         all_items.extend(collector(min_price, max_price))
     if with_browser:
         all_items.extend(collect_spa_dealers_playwright(min_price, max_price))
 
-    dedup: dict[str, RawListing] = {}
+    _enrich_budget_http_ac(all_items)
+
+    dedup_url: dict[str, RawListing] = {}
     for item in all_items:
-        dedup.setdefault(item.url, item)
-    return list(dedup.values())
+        dedup_url.setdefault(item.url, item)
+
+    # Secondary deduplication for identical physical vehicles cross-posted by multiple stores/portals.
+    dedup_vehicle: dict[tuple, RawListing] = {}
+    no_km_items: list[RawListing] = []
+    for item in dedup_url.values():
+        if item.km <= 0 or item.year_num <= 0:
+            no_km_items.append(item)
+            continue
+        first_token = re.sub(r"[^a-z0-9]", "", (item.model.split()[0] if item.model else "").lower())
+        price_bucket = round(item.price / 250)
+        key = (item.brand.lower(), first_token, item.year_num, item.km, price_bucket)
+        existing = dedup_vehicle.get(key)
+        if not existing or _listing_priority(item) > _listing_priority(existing):
+            dedup_vehicle[key] = item
+
+    return list(dedup_vehicle.values()) + no_km_items
