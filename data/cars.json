@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-11 05:41",
+  "updated_at": "2026-12-12 05:39",
   "budget_cap": 68000,
-  "total_ranked": 169,
+  "total_ranked": 173,
   "cars": [
     {
       "rank": 1,
@@ -156,6 +156,36 @@
     {
       "rank": 6,
       "isPick": false,
+      "region": "baixada",
+      "distance": "Guarujá (15 min balsa)",
+      "brand": "Renault",
+      "model": "SANDERO 1.0 12V SCE FLEX GT LINE MANUAL",
+      "year": "2021/2022",
+      "yearNum": 2022,
+      "price": 64890,
+      "km": 21340,
+      "gear": "Manual 5M",
+      "gearType": "manual",
+      "body": "Hatch",
+      "color": "Consultar",
+      "engine": "1.0 16V SCe Flex",
+      "hasChain": true,
+      "dealerType": "concessionaria",
+      "dealer": "Comeri Nissan Guarujá",
+      "address": "Comeri Nissan Guarujá - Guarujá, SP",
+      "score": "9.3/10",
+      "badge": "Custo-benefício",
+      "pro": "Baixa quilometragem (21.340 km). Motor com corrente de comando (menor custo preventivo). Anunciado em concessionária oficial com estrutura de garantia.",
+      "warn": "Veículo de região litorânea: subir no elevador para inspecionar assoalho, escapamento e longarinas contra maresia.",
+      "url": "https://www.grupocomeri.com.br/estoque/seminovos/sandero-10-12v-sce-flex-gt-line-manual-8813874",
+      "img": "https://s3.amazonaws.com/adset.images/c3b8f141-f238-475c-9a37-45c03931082520261203145741.jpeg",
+      "suspiciousKm": false,
+      "hasAc": null,
+      "fipePrice": 0
+    },
+    {
+      "rank": 7,
+      "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
       "brand": "Hyundai",
@@ -184,7 +214,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 7,
+      "rank": 8,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -214,7 +244,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 8,
+      "rank": 9,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -244,7 +274,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 9,
+      "rank": 10,
       "isPick": false,
       "region": "baixada",
       "distance": "Guarujá (15 min balsa)",
@@ -274,7 +304,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 10,
+      "rank": 11,
       "isPick": false,
       "region": "baixada",
       "distance": "Guarujá (15 min balsa)",
@@ -304,7 +334,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 11,
+      "rank": 12,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -334,7 +364,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 12,
+      "rank": 13,
       "isPick": false,
       "region": "baixada",
       "distance": "Peruíbe (~1h - Rede Comeri)",
@@ -364,7 +394,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 13,
+      "rank": 14,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -394,7 +424,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 14,
+      "rank": 15,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -424,7 +454,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 15,
+      "rank": 16,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -454,7 +484,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 16,
+      "rank": 17,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -484,7 +514,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 17,
+      "rank": 18,
       "isPick": false,
       "region": "baixada",
       "distance": "Guarujá (15 min balsa)",
@@ -514,7 +544,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 18,
+      "rank": 19,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -544,7 +574,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 19,
+      "rank": 20,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -574,7 +604,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 20,
+      "rank": 21,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -604,7 +634,37 @@
       "fipePrice": 0
     },
     {
-      "rank": 21,
+      "rank": 22,
+      "isPick": false,
+      "region": "santos",
+      "distance": "Em Santos",
+      "brand": "Nissan",
+      "model": "VERSA 1.6 16V FLEXSTART UNIQUE 4P XTRONIC",
+      "year": "2016/2017",
+      "yearNum": 2017,
+      "price": 56890,
+      "km": 113462,
+      "gear": "CVT Automático",
+      "gearType": "auto",
+      "body": "Sedã",
+      "color": "Consultar",
+      "engine": "1.6 Flex",
+      "hasChain": true,
+      "dealerType": "concessionaria",
+      "dealer": "Comeri Omoda - Santos",
+      "address": "Comeri Omoda - Santos - Santos, SP",
+      "score": "8.9/10",
+      "badge": "Sedã automático",
+      "pro": "Motor com corrente de comando (menor custo preventivo). Conforto do câmbio CVT Automático no trânsito urbano e na serra. Anunciado em concessionária oficial com estrutura de garantia.",
+      "warn": "Verifique se já houve troca preventiva do fluido CVT (60-80 mil km) e faça laudo cautelar completo.",
+      "url": "https://www.grupocomeri.com.br/estoque/seminovos/versa-16-16v-flexstart-unique-4p-xtronic-8907554",
+      "img": "https://s3.amazonaws.com/adset.images/b504bc57-db43-4fa6-a9d7-5b34c454943d20261211170011.png",
+      "suspiciousKm": false,
+      "hasAc": null,
+      "fipePrice": 0
+    },
+    {
+      "rank": 23,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -634,7 +694,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 22,
+      "rank": 24,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -664,7 +724,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 23,
+      "rank": 25,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -694,7 +754,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 24,
+      "rank": 26,
       "isPick": false,
       "region": "baixada",
       "distance": "Peruíbe (~1h - Rede Comeri)",
@@ -724,7 +784,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 25,
+      "rank": 27,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -754,7 +814,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 26,
+      "rank": 28,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -784,7 +844,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 27,
+      "rank": 29,
       "isPick": false,
       "region": "baixada",
       "distance": "Piracicaba (Região)",
@@ -814,7 +874,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 28,
+      "rank": 30,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -844,7 +904,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 29,
+      "rank": 31,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -874,7 +934,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 30,
+      "rank": 32,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -904,37 +964,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 31,
-      "isPick": false,
-      "region": "santos",
-      "distance": "Em Santos",
-      "brand": "Fiat",
-      "model": "ARGO 1.0 FIREFLY FLEX DRIVE MANUAL",
-      "year": "2018/2018",
-      "yearNum": 2018,
-      "price": 52890,
-      "km": 60685,
-      "gear": "Manual 5M",
-      "gearType": "manual",
-      "body": "Hatch",
-      "color": "Consultar",
-      "engine": "1.0 Firefly Flex",
-      "hasChain": true,
-      "dealerType": "concessionaria",
-      "dealer": "Comeri Volkswagen Santos",
-      "address": "Comeri Volkswagen Santos - Santos, SP",
-      "score": "8.6/10",
-      "badge": "Custo-benefício",
-      "pro": "Motor com corrente de comando (menor custo preventivo). Anunciado em concessionária oficial com estrutura de garantia.",
-      "warn": "Veículo de região litorânea: subir no elevador para inspecionar assoalho, escapamento e longarinas contra maresia.",
-      "url": "https://www.grupocomeri.com.br/estoque/seminovos/argo-10-firefly-flex-drive-manual-8784392",
-      "img": "https://s3.amazonaws.com/adset.images/25f1ed30-6b7d-427c-b3f4-19f799db88ab20261202084401.jpeg",
-      "suspiciousKm": false,
-      "hasAc": null,
-      "fipePrice": 0
-    },
-    {
-      "rank": 32,
+      "rank": 33,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -964,7 +994,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 33,
+      "rank": 34,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -994,7 +1024,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 34,
+      "rank": 35,
       "isPick": false,
       "region": "baixada",
       "distance": "Guarujá (15 min balsa)",
@@ -1024,7 +1054,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 35,
+      "rank": 36,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1054,7 +1084,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 36,
+      "rank": 37,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1084,7 +1114,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 37,
+      "rank": 38,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -1114,7 +1144,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 38,
+      "rank": 39,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -1144,7 +1174,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 39,
+      "rank": 40,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1174,7 +1204,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 40,
+      "rank": 41,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -1204,7 +1234,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 41,
+      "rank": 42,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1234,7 +1264,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 42,
+      "rank": 43,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1264,7 +1294,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 43,
+      "rank": 44,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1294,7 +1324,37 @@
       "fipePrice": 0
     },
     {
-      "rank": 44,
+      "rank": 45,
+      "isPick": false,
+      "region": "baixada",
+      "distance": "Piracicaba (Região)",
+      "brand": "Toyota",
+      "model": "ETIOS CROSS 1.5 16V FLEX 4P MANUAL",
+      "year": "2015/2016",
+      "yearNum": 2016,
+      "price": 54890,
+      "km": 108100,
+      "gear": "Manual 5M",
+      "gearType": "manual",
+      "body": "Hatch",
+      "color": "Consultar",
+      "engine": "1.5 Flex",
+      "hasChain": true,
+      "dealerType": "concessionaria",
+      "dealer": "Comeri Nissan Piracicaba",
+      "address": "Comeri Nissan Piracicaba - Piracicaba, SP",
+      "score": "8.4/10",
+      "badge": "Custo-benefício",
+      "pro": "Motor com corrente de comando (menor custo preventivo). Anunciado em concessionária oficial com estrutura de garantia.",
+      "warn": "Quilometragem perto/acima de 100 mil km: valide revisões de correia, velas, amortecedores e histórico cautelar.",
+      "url": "https://www.grupocomeri.com.br/estoque/seminovos/etios-cross-15-16v-flex-4p-manual-8907535",
+      "img": "https://s3.amazonaws.com/adset.images/c70e74da-8003-4f01-aa98-52c8ac4d4dee20261211165543.png",
+      "suspiciousKm": false,
+      "hasAc": null,
+      "fipePrice": 0
+    },
+    {
+      "rank": 46,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1324,7 +1384,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 45,
+      "rank": 47,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1354,7 +1414,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 46,
+      "rank": 48,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -1384,7 +1444,7 @@
       "fipePrice": 35820
     },
     {
-      "rank": 47,
+      "rank": 49,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1414,37 +1474,37 @@
       "fipePrice": 0
     },
     {
-      "rank": 48,
+      "rank": 50,
       "isPick": false,
       "region": "baixada",
-      "distance": "Praia Grande (20 min)",
-      "brand": "Renault",
-      "model": "STEPWAY 1.6 16V SCE ZEN",
-      "year": "2020/2020",
-      "yearNum": 2020,
-      "price": 59989,
-      "km": 117000,
+      "distance": "Guarujá (15 min balsa)",
+      "brand": "Fiat",
+      "model": "ARGO 1.3 FIREFLY FLEX TREKKING MANUAL",
+      "year": "2020/2021",
+      "yearNum": 2021,
+      "price": 65890,
+      "km": 89501,
       "gear": "Manual 5M",
       "gearType": "manual",
       "body": "Hatch",
       "color": "Consultar",
-      "engine": "1.6 16V SCe Flex",
+      "engine": "1.3 Firefly Flex",
       "hasChain": true,
-      "dealerType": "multimarcas",
-      "dealer": "Mega Autos PG - Vila dos Carros",
-      "address": "Av. Pres. Kennedy, 3113 - Aviação, Praia Grande",
+      "dealerType": "concessionaria",
+      "dealer": "Comeri Motors Guarujá",
+      "address": "Comeri Motors Guarujá - Guarujá, SP",
       "score": "8.3/10",
       "badge": "Custo-benefício",
-      "pro": "Motor com corrente de comando (menor custo preventivo).",
-      "warn": "Quilometragem perto/acima de 100 mil km: valide revisões de correia, velas, amortecedores e histórico cautelar.",
-      "url": "https://viladoscarros.com.br/veiculo/3038/renault-stepway-16-16v-sce-zen-2341265",
-      "img": "https://viladoscarros.com.br/uploads/listing_featured_photos_thumbs/thumb_listing_3038_BDT-1E90_17.webp",
+      "pro": "Motor com corrente de comando (menor custo preventivo). Anunciado em concessionária oficial com estrutura de garantia.",
+      "warn": "Veículo de região litorânea: subir no elevador para inspecionar assoalho, escapamento e longarinas contra maresia.",
+      "url": "https://www.grupocomeri.com.br/estoque/seminovos/argo-13-firefly-flex-trekking-manual-8816644",
+      "img": "https://s3.amazonaws.com/adset.images/f914907c-e97e-4361-a142-719f457225e620261211094525.jpeg",
       "suspiciousKm": false,
       "hasAc": null,
       "fipePrice": 0
     },
     {
-      "rank": 49,
+      "rank": 51,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1474,7 +1534,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 50,
+      "rank": 52,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1504,7 +1564,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 51,
+      "rank": 53,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1534,7 +1594,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 52,
+      "rank": 54,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1564,7 +1624,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 53,
+      "rank": 55,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1594,7 +1654,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 54,
+      "rank": 56,
       "isPick": false,
       "region": "baixada",
       "distance": "Guarujá (15 min balsa)",
@@ -1624,7 +1684,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 55,
+      "rank": 57,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1654,7 +1714,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 56,
+      "rank": 58,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1684,7 +1744,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 57,
+      "rank": 59,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -1714,7 +1774,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 58,
+      "rank": 60,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1744,7 +1804,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 59,
+      "rank": 61,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -1774,7 +1834,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 60,
+      "rank": 62,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1804,7 +1864,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 61,
+      "rank": 63,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1834,7 +1894,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 62,
+      "rank": 64,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -1864,7 +1924,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 63,
+      "rank": 65,
       "isPick": false,
       "region": "baixada",
       "distance": "Peruíbe (~1h - Rede Comeri)",
@@ -1894,7 +1954,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 64,
+      "rank": 66,
       "isPick": false,
       "region": "baixada",
       "distance": "Guarujá (15 min balsa)",
@@ -1924,7 +1984,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 65,
+      "rank": 67,
       "isPick": false,
       "region": "baixada",
       "distance": "Itanhaém (50 min)",
@@ -1954,7 +2014,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 66,
+      "rank": 68,
       "isPick": false,
       "region": "baixada",
       "distance": "Peruíbe (~1h - Rede Comeri)",
@@ -1984,7 +2044,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 67,
+      "rank": 69,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -2014,7 +2074,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 68,
+      "rank": 70,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -2044,7 +2104,7 @@
       "fipePrice": 28613
     },
     {
-      "rank": 69,
+      "rank": 71,
       "isPick": false,
       "region": "baixada",
       "distance": "Peruíbe (~1h - Rede Comeri)",
@@ -2074,7 +2134,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 70,
+      "rank": 72,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -2104,7 +2164,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 71,
+      "rank": 73,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -2134,7 +2194,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 72,
+      "rank": 74,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -2164,7 +2224,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 73,
+      "rank": 75,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -2194,7 +2254,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 74,
+      "rank": 76,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -2224,7 +2284,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 75,
+      "rank": 77,
       "isPick": false,
       "region": "abc_sp",
       "distance": "Diadema ABC (40 min Imigrantes)",
@@ -2254,7 +2314,7 @@
       "fipePrice": 34154
     },
     {
-      "rank": 76,
+      "rank": 78,
       "isPick": false,
       "region": "baixada",
       "distance": "Guarujá (15 min balsa)",
@@ -2284,7 +2344,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 77,
+      "rank": 79,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -2314,7 +2374,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 78,
+      "rank": 80,
       "isPick": false,
       "region": "baixada",
       "distance": "Guarujá (15 min balsa)",
@@ -2344,7 +2404,7 @@
       "fipePrice": 31166
     },
     {
-      "rank": 79,
+      "rank": 81,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -2374,7 +2434,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 80,
+      "rank": 82,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -2404,7 +2464,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 81,
+      "rank": 83,
       "isPick": false,
       "region": "baixada",
       "distance": "Peruíbe (~1h - Rede Comeri)",
@@ -2434,7 +2494,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 82,
+      "rank": 84,
       "isPick": false,
       "region": "abc_sp",
       "distance": "Santo André ABC (45 min Anchieta)",
@@ -2464,7 +2524,7 @@
       "fipePrice": 34977
     },
     {
-      "rank": 83,
+      "rank": 85,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -2494,7 +2554,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 84,
+      "rank": 86,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -2524,7 +2584,7 @@
       "fipePrice": 33757
     },
     {
-      "rank": 85,
+      "rank": 87,
       "isPick": false,
       "region": "baixada",
       "distance": "Guarujá (15 min balsa)",
@@ -2554,7 +2614,7 @@
       "fipePrice": 33757
     },
     {
-      "rank": 86,
+      "rank": 88,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -2584,7 +2644,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 87,
+      "rank": 89,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -2614,7 +2674,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 88,
+      "rank": 90,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -2644,7 +2704,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 89,
+      "rank": 91,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -2674,7 +2734,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 90,
+      "rank": 92,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -2704,7 +2764,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 91,
+      "rank": 93,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -2734,7 +2794,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 92,
+      "rank": 94,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -2764,7 +2824,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 93,
+      "rank": 95,
       "isPick": false,
       "region": "baixada",
       "distance": "Itanhaém (50 min)",
@@ -2794,7 +2854,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 94,
+      "rank": 96,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -2818,13 +2878,43 @@
       "pro": "Motor com corrente de comando (menor custo preventivo).",
       "warn": "Veículo de região litorânea: subir no elevador para inspecionar assoalho, escapamento e longarinas contra maresia.",
       "url": "https://viladoscarros.com.br/veiculo/3018/hyundai-hb20-10-comfort-12v-2339938",
-      "img": "https://viladoscarros.com.br/uploads/listing_featured_photos_thumbs/thumb_listing_3018_FCF-5I66_01.webp",
+      "img": "https://viladoscarros.com.br/uploads/listing_featured_photos_thumbs/thumb_listing_3018_FCF-5I66_13.webp",
       "suspiciousKm": false,
       "hasAc": null,
       "fipePrice": 0
     },
     {
-      "rank": 95,
+      "rank": 97,
+      "isPick": false,
+      "region": "baixada",
+      "distance": "Guarujá (15 min balsa)",
+      "brand": "Chevrolet",
+      "model": "PRISMA 1.4 MPFI LTZ 8V FLEX 4P MANUAL",
+      "year": "2018/2019",
+      "yearNum": 2019,
+      "price": 64890,
+      "km": 104012,
+      "gear": "Manual 5M",
+      "gearType": "manual",
+      "body": "Sedã",
+      "color": "Consultar",
+      "engine": "1.4 Flex",
+      "hasChain": false,
+      "dealerType": "concessionaria",
+      "dealer": "Comeri Motors Guarujá",
+      "address": "Comeri Motors Guarujá - Guarujá, SP",
+      "score": "7.6/10",
+      "badge": "Custo-benefício",
+      "pro": "Anunciado em concessionária oficial com estrutura de garantia.",
+      "warn": "Quilometragem perto/acima de 100 mil km: valide revisões de correia, velas, amortecedores e histórico cautelar.",
+      "url": "https://www.grupocomeri.com.br/estoque/seminovos/prisma-14-mpfi-ltz-8v-flex-4p-manual-8774873",
+      "img": "https://s3.amazonaws.com/adset.images/19bccf48-ab1c-48d6-8006-48a5ec1ea0c820261130172318.jpeg",
+      "suspiciousKm": false,
+      "hasAc": null,
+      "fipePrice": 0
+    },
+    {
+      "rank": 98,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Bernardo ABC (40 min Imigrantes)",
@@ -2854,7 +2944,7 @@
       "fipePrice": 33660
     },
     {
-      "rank": 96,
+      "rank": 99,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -2884,7 +2974,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 97,
+      "rank": 100,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -2914,7 +3004,7 @@
       "fipePrice": 39208
     },
     {
-      "rank": 98,
+      "rank": 101,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Caetano ABC (48 min Anchieta)",
@@ -2944,7 +3034,7 @@
       "fipePrice": 35909
     },
     {
-      "rank": 99,
+      "rank": 102,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -2974,7 +3064,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 100,
+      "rank": 103,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -3004,7 +3094,7 @@
       "fipePrice": 37819
     },
     {
-      "rank": 101,
+      "rank": 104,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Bernardo ABC (40 min Imigrantes)",
@@ -3034,7 +3124,7 @@
       "fipePrice": 38342
     },
     {
-      "rank": 102,
+      "rank": 105,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -3064,7 +3154,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 103,
+      "rank": 106,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -3094,7 +3184,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 104,
+      "rank": 107,
       "isPick": false,
       "region": "baixada",
       "distance": "Itanhaém (50 min)",
@@ -3124,7 +3214,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 105,
+      "rank": 108,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -3154,7 +3244,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 106,
+      "rank": 109,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -3184,7 +3274,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 107,
+      "rank": 110,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -3214,7 +3304,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 108,
+      "rank": 111,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -3244,7 +3334,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 109,
+      "rank": 112,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -3274,7 +3364,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 110,
+      "rank": 113,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Bernardo ABC (40 min Imigrantes)",
@@ -3304,7 +3394,7 @@
       "fipePrice": 24505
     },
     {
-      "rank": 111,
+      "rank": 114,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Bernardo ABC (40 min Imigrantes)",
@@ -3334,7 +3424,7 @@
       "fipePrice": 40032
     },
     {
-      "rank": 112,
+      "rank": 115,
       "isPick": false,
       "region": "abc_sp",
       "distance": "Santo André ABC (45 min Anchieta)",
@@ -3364,7 +3454,7 @@
       "fipePrice": 28613
     },
     {
-      "rank": 113,
+      "rank": 116,
       "isPick": false,
       "region": "baixada",
       "distance": "Guarujá (15 min balsa)",
@@ -3394,7 +3484,7 @@
       "fipePrice": 32775
     },
     {
-      "rank": 114,
+      "rank": 117,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Bernardo ABC (40 min Imigrantes)",
@@ -3424,7 +3514,7 @@
       "fipePrice": 28003
     },
     {
-      "rank": 115,
+      "rank": 118,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -3454,7 +3544,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 116,
+      "rank": 119,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -3484,7 +3574,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 117,
+      "rank": 120,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -3514,7 +3604,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 118,
+      "rank": 121,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -3544,7 +3634,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 119,
+      "rank": 122,
       "isPick": false,
       "region": "abc_sp",
       "distance": "Santo André ABC (45 min Anchieta)",
@@ -3574,7 +3664,7 @@
       "fipePrice": 32232
     },
     {
-      "rank": 120,
+      "rank": 123,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -3604,7 +3694,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 121,
+      "rank": 124,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Bernardo ABC (40 min Imigrantes)",
@@ -3634,7 +3724,7 @@
       "fipePrice": 31759
     },
     {
-      "rank": 122,
+      "rank": 125,
       "isPick": false,
       "region": "abc_sp",
       "distance": "Santo André ABC (45 min Anchieta)",
@@ -3664,7 +3754,7 @@
       "fipePrice": 36737
     },
     {
-      "rank": 123,
+      "rank": 126,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -3694,7 +3784,7 @@
       "fipePrice": 30785
     },
     {
-      "rank": 124,
+      "rank": 127,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Bernardo ABC (40 min Imigrantes)",
@@ -3724,7 +3814,7 @@
       "fipePrice": 37956
     },
     {
-      "rank": 125,
+      "rank": 128,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Bernardo ABC (40 min Imigrantes)",
@@ -3754,7 +3844,7 @@
       "fipePrice": 29365
     },
     {
-      "rank": 126,
+      "rank": 129,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Bernardo ABC (40 min Imigrantes)",
@@ -3784,7 +3874,7 @@
       "fipePrice": 26449
     },
     {
-      "rank": 127,
+      "rank": 130,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Bernardo ABC (40 min Imigrantes)",
@@ -3814,7 +3904,7 @@
       "fipePrice": 32274
     },
     {
-      "rank": 128,
+      "rank": 131,
       "isPick": false,
       "region": "abc_sp",
       "distance": "Santo André ABC (45 min Anchieta)",
@@ -3844,7 +3934,7 @@
       "fipePrice": 25196
     },
     {
-      "rank": 129,
+      "rank": 132,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -3874,7 +3964,7 @@
       "fipePrice": 32078
     },
     {
-      "rank": 130,
+      "rank": 133,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Bernardo ABC (40 min Imigrantes)",
@@ -3904,7 +3994,7 @@
       "fipePrice": 32094
     },
     {
-      "rank": 131,
+      "rank": 134,
       "isPick": false,
       "region": "baixada",
       "distance": "Guarujá (15 min balsa)",
@@ -3934,7 +4024,7 @@
       "fipePrice": 28927
     },
     {
-      "rank": 132,
+      "rank": 135,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Bernardo ABC (40 min Imigrantes)",
@@ -3964,7 +4054,7 @@
       "fipePrice": 28439
     },
     {
-      "rank": 133,
+      "rank": 136,
       "isPick": false,
       "region": "baixada",
       "distance": "Guarujá (15 min balsa)",
@@ -3994,7 +4084,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 134,
+      "rank": 137,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -4024,7 +4114,7 @@
       "fipePrice": 33106
     },
     {
-      "rank": 135,
+      "rank": 138,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -4054,7 +4144,7 @@
       "fipePrice": 28439
     },
     {
-      "rank": 136,
+      "rank": 139,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -4084,7 +4174,7 @@
       "fipePrice": 38157
     },
     {
-      "rank": 137,
+      "rank": 140,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -4114,7 +4204,7 @@
       "fipePrice": 19286
     },
     {
-      "rank": 138,
+      "rank": 141,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Bernardo ABC (40 min Imigrantes)",
@@ -4144,7 +4234,7 @@
       "fipePrice": 34730
     },
     {
-      "rank": 139,
+      "rank": 142,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Bernardo ABC (40 min Imigrantes)",
@@ -4174,7 +4264,7 @@
       "fipePrice": 40540
     },
     {
-      "rank": 140,
+      "rank": 143,
       "isPick": false,
       "region": "abc_sp",
       "distance": "Santo André ABC (45 min Anchieta)",
@@ -4204,7 +4294,7 @@
       "fipePrice": 26456
     },
     {
-      "rank": 141,
+      "rank": 144,
       "isPick": false,
       "region": "abc_sp",
       "distance": "Santo André ABC (45 min Anchieta)",
@@ -4234,7 +4324,7 @@
       "fipePrice": 39923
     },
     {
-      "rank": 142,
+      "rank": 145,
       "isPick": false,
       "region": "abc_sp",
       "distance": "Diadema ABC (40 min Imigrantes)",
@@ -4264,7 +4354,7 @@
       "fipePrice": 35705
     },
     {
-      "rank": 143,
+      "rank": 146,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -4294,7 +4384,7 @@
       "fipePrice": 42181
     },
     {
-      "rank": 144,
+      "rank": 147,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -4324,7 +4414,7 @@
       "fipePrice": 35504
     },
     {
-      "rank": 145,
+      "rank": 148,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -4354,7 +4444,7 @@
       "fipePrice": 35705
     },
     {
-      "rank": 146,
+      "rank": 149,
       "isPick": false,
       "region": "abc_sp",
       "distance": "Diadema ABC (40 min Imigrantes)",
@@ -4384,7 +4474,7 @@
       "fipePrice": 27416
     },
     {
-      "rank": 147,
+      "rank": 150,
       "isPick": false,
       "region": "baixada",
       "distance": "Guarujá (15 min balsa)",
@@ -4414,7 +4504,7 @@
       "fipePrice": 34970
     },
     {
-      "rank": 148,
+      "rank": 151,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -4444,7 +4534,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 149,
+      "rank": 152,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Bernardo ABC (40 min Imigrantes)",
@@ -4474,7 +4564,7 @@
       "fipePrice": 35705
     },
     {
-      "rank": 150,
+      "rank": 153,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Bernardo ABC (40 min Imigrantes)",
@@ -4504,7 +4594,7 @@
       "fipePrice": 27813
     },
     {
-      "rank": 151,
+      "rank": 154,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -4534,7 +4624,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 152,
+      "rank": 155,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -4564,7 +4654,7 @@
       "fipePrice": 0
     },
     {
-      "rank": 153,
+      "rank": 156,
       "isPick": false,
       "region": "abc_sp",
       "distance": "Santo André ABC (45 min Anchieta)",
@@ -4594,7 +4684,7 @@
       "fipePrice": 36709
     },
     {
-      "rank": 154,
+      "rank": 157,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -4624,7 +4714,37 @@
       "fipePrice": 0
     },
     {
-      "rank": 155,
+      "rank": 158,
+      "isPick": false,
+      "region": "baixada",
+      "distance": "Praia Grande (20 min)",
+      "brand": "Ford",
+      "model": "KA 1.0 SE 12V",
+      "year": "2015/2015",
+      "yearNum": 2015,
+      "price": 34989,
+      "km": 119000,
+      "gear": "Manual 5M",
+      "gearType": "manual",
+      "body": "Hatch",
+      "color": "Consultar",
+      "engine": "1.0 Flex",
+      "hasChain": false,
+      "dealerType": "multimarcas",
+      "dealer": "Mega Autos PG - Vila dos Carros",
+      "address": "Av. Pres. Kennedy, 3113 - Aviação, Praia Grande",
+      "score": "6.6/10",
+      "badge": "Custo-benefício",
+      "pro": "Ar-condicionado confirmado na ficha do anúncio.",
+      "warn": "Atenção crítica: motor com correia dentada banhada a óleo. Só feche com comprovação rigorosa do óleo homologado em dia e inspeção da correia.",
+      "url": "https://viladoscarros.com.br/veiculo/3044/ford-ka-10-se-12v-2341607",
+      "img": "https://viladoscarros.com.br/uploads/listing_featured_photos_thumbs/thumb_listing_3044_PVI-7841_01.webp",
+      "suspiciousKm": false,
+      "hasAc": true,
+      "fipePrice": 0
+    },
+    {
+      "rank": 159,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Bernardo ABC (40 min Imigrantes)",
@@ -4654,7 +4774,7 @@
       "fipePrice": 33251
     },
     {
-      "rank": 156,
+      "rank": 160,
       "isPick": false,
       "region": "abc_sp",
       "distance": "Diadema ABC (40 min Imigrantes)",
@@ -4684,7 +4804,7 @@
       "fipePrice": 25530
     },
     {
-      "rank": 157,
+      "rank": 161,
       "isPick": false,
       "region": "baixada",
       "distance": "Guarujá (15 min balsa)",
@@ -4714,7 +4834,7 @@
       "fipePrice": 26203
     },
     {
-      "rank": 158,
+      "rank": 162,
       "isPick": false,
       "region": "abc_sp",
       "distance": "Diadema ABC (40 min Imigrantes)",
@@ -4744,7 +4864,7 @@
       "fipePrice": 32539
     },
     {
-      "rank": 159,
+      "rank": 163,
       "isPick": false,
       "region": "abc_sp",
       "distance": "Diadema ABC (40 min Imigrantes)",
@@ -4774,7 +4894,7 @@
       "fipePrice": 30164
     },
     {
-      "rank": 160,
+      "rank": 164,
       "isPick": false,
       "region": "baixada",
       "distance": "Peruíbe (~1h - Rede Comeri)",
@@ -4804,7 +4924,7 @@
       "fipePrice": 29351
     },
     {
-      "rank": 161,
+      "rank": 165,
       "isPick": false,
       "region": "abc_sp",
       "distance": "Diadema ABC (40 min Imigrantes)",
@@ -4834,7 +4954,7 @@
       "fipePrice": 28003
     },
     {
-      "rank": 162,
+      "rank": 166,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -4864,7 +4984,7 @@
       "fipePrice": 33251
     },
     {
-      "rank": 163,
+      "rank": 167,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Bernardo ABC (40 min Imigrantes)",
@@ -4894,7 +5014,7 @@
       "fipePrice": 36212
     },
     {
-      "rank": 164,
+      "rank": 168,
       "isPick": false,
       "region": "abc_sp",
       "distance": "São Bernardo ABC (40 min Imigrantes)",
@@ -4924,7 +5044,7 @@
       "fipePrice": 29492
     },
     {
-      "rank": 165,
+      "rank": 169,
       "isPick": false,
       "region": "abc_sp",
       "distance": "Santo André ABC (45 min Anchieta)",
@@ -4954,7 +5074,7 @@
       "fipePrice": 20414
     },
     {
-      "rank": 166,
+      "rank": 170,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
@@ -4984,7 +5104,7 @@
       "fipePrice": 24122
     },
     {
-      "rank": 167,
+      "rank": 171,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -5014,7 +5134,7 @@
       "fipePrice": 25191
     },
     {
-      "rank": 168,
+      "rank": 172,
       "isPick": false,
       "region": "baixada",
       "distance": "Praia Grande (20 min)",
@@ -5044,7 +5164,7 @@
       "fipePrice": 22612
     },
     {
-      "rank": 169,
+      "rank": 173,
       "isPick": false,
       "region": "santos",
       "distance": "Em Santos",
